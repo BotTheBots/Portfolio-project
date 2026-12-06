@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load portfolio_extras %}
+{% block title %}Contact | {{ site.short_name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Contact</div>
+    <h1 class="mb-2">Let's connect</h1>
+    <p class="lead mb-0">Have a question about one of my projects, or an opportunity to discuss? Send me a message.</p>
+  </div>
+</header>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="contact-card">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.website }}
+            {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="row g-3">
+              {% for field in form.visible_fields %}
+              <div class="{% if field.name == 'message' %}col-12{% else %}col-md-6{% endif %}{% if field.name == 'company' %} col-md-12{% endif %}">
+                <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="text-danger small mt-1">{{ error }}</div>{% endfor %}
+              </div>
+              {% endfor %}
+            </div>
+            <button class="btn btn-accent btn-lg mt-4" type="submit"><i class="bi bi-send"></i> Send message</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="contact-card h-100">
+          <h2 class="h5 mb-3">Other ways to reach me</h2>
+          <div class="contact-line"><i class="bi bi-envelope"></i>
+            {% if site.email|todo %}<span class="todo">{{ site.email }}</span>{% else %}<a href="mailto:{{ site.email }}">{{ site.email }}</a>{% endif %}</div>
+          {% if site.linkedin %}<div class="contact-line"><i class="bi bi-linkedin"></i><a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a></div>{% endif %}
+          <div class="contact-line"><i class="bi bi-github"></i><a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a></div>
+          <div class="contact-line"><i class="bi bi-geo-alt"></i><span>{{ site.location }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

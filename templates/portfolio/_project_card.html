@@ -1,0 +1,15 @@
+{% load portfolio_extras %}{% with img=project|project_image_url %}
+<a class="project-card" href="{{ project.get_absolute_url }}">
+  <div class="thumb">
+    {% if img %}<img src="{{ img }}" alt="Screenshot of {{ project.title }}" loading="lazy">
+    {% else %}<div class="thumb-placeholder cat-{{ project.category }}"><i class="bi {{ project.icon }}"></i></div>{% endif %}
+  </div>
+  <div class="body">
+    <div class="mb-2"><span class="cat-badge">{{ project.get_category_display }}</span></div>
+    <h3>{{ project.title }}</h3>
+    <p class="{% if project.summary|todo %}todo{% endif %}">{{ project.summary }}</p>
+    <div class="mb-3">{% for tool in project.tools_list|slice:":4" %}<span class="chip {% if tool|todo %}todo{% endif %}">{{ tool }}</span>{% endfor %}</div>
+    <span class="more">View project <i class="bi bi-arrow-right"></i></span>
+  </div>
+</a>
+{% endwith %}

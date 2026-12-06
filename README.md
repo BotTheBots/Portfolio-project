@@ -1,11 +1,59 @@
-# AI Portfolio Project
+# Boti Vasváry: AI Portfolio (Django)
 
-Django portfolio website showcasing my Advanced Python / AI projects from this semester.
+Portfolio website for my Advanced Python final project: six AI and software projects from this
+semester, each with its own detail page (business problem, tools, features, role, challenge,
+lessons, visuals and links).
 
-## Projects
-- Chatbase Chatbot
-- n8n Automated Scheduling System (Handyman Company)
-- LangChain Agent
-- AI Movie Trailer
-- Machine Learning Model (scikit-learn)
-- Pickleball League Website (Django)
+## Run it locally (VS Code terminal, PowerShell)
+
+```powershell
+# First time only:
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py load_portfolio
+python manage.py createsuperuser      # your admin login
+
+# Every time:
+.venv\Scripts\activate
+$env:DJANGO_DEBUG = "1"               # detailed error pages while developing
+python manage.py runserver
+```
+Open http://127.0.0.1:8000. Run the tests with `python manage.py test`.
+
+## Where things live
+
+| What | Where |
+|---|---|
+| **All the text** (projects, about, skills, resume, contact info) | `portfolio/content.py`. Edit it, then `python manage.py load_portfolio` |
+| Screenshots | `static/img/projects/`, referenced in `content.py` as `img/projects/file.png` |
+| Headshot / resume PDF | `static/img/` and `static/docs/`, then set `photo` / `resume_pdf` in `content.py` |
+| Pages (templates) | `templates/portfolio/` |
+| Styling | `static/css/site.css` (Bootstrap 5 + custom theme) |
+| Models | `portfolio/models.py`: `Project`, `ProjectImage`, `Skill`, `Experience`, `ContactMessage` |
+
+Anything still containing `[TODO` is **highlighted in yellow** on the site. Clear them all before the interview.
+
+### Pages
+Home · About · Projects (with category filter) · Project detail × 6 · Skills · Resume · Contact.
+**Authentication:** the admin login (`/login/`, `/admin/`) lets the owner edit projects, and
+read contact-form messages at `/inbox/` (staff only).
+
+### Embeds
+- `live_embed_url`: an interactive demo shown in an iframe (used for the Chatbase chatbot).
+- `video_embed_url`: a YouTube embed link, e.g. `https://www.youtube-nocookie.com/embed/VIDEO_ID`.
+
+## Deploying to Render
+
+1. Push to GitHub.
+2. Render dashboard → **New → Blueprint** → pick this repo → **Apply**.
+3. In the service's **Environment** tab set `PORTFOLIO_ADMIN_USERNAME` and `PORTFOLIO_ADMIN_PASSWORD`
+   if you want to log in on the live site.
+
+`build.sh` installs packages, collects static files, builds the database and runs `load_portfolio`.
+
+**Note:** Render's free disk is temporary. The database is rebuilt from `content.py` on every
+deploy and restart, which is why all content lives in code. Edits made in the live admin, and
+contact-form messages, don't survive a restart, so make content changes in `content.py` and push.
+The free plan also sleeps after 15 minutes idle, so **open the site a minute before your interview**.

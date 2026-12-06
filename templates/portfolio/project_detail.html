@@ -1,0 +1,160 @@
+{% extends "base.html" %}{% load static portfolio_extras %}
+{% block title %}{{ project.title }} | {{ site.short_name }}{% endblock %}
+{% block meta_description %}{{ project.summary }}{% endblock %}
+{% block content %}
+{% with img=project|project_image_url %}
+
+{# 1. Title  ·  2. One-sentence summary #}
+<header class="detail-hero">
+  <div class="container">
+    <a class="back" href="{% url 'project_list' %}"><i class="bi bi-arrow-left"></i> All projects</a>
+    <div class="d-flex align-items-center gap-2 mt-4 mb-3">
+      <span class="cat-badge"><i class="bi {{ project.icon }} me-1"></i>{{ project.get_category_display }}</span>
+    </div>
+    <h1 class="mb-3">{{ project.title }}</h1>
+    <p class="summary mb-4 {% if project.summary|todo %}todo text-dark{% endif %}">{{ project.summary }}</p>
+    <div class="d-flex flex-wrap gap-2">
+      {% if project.live_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> Try it live</a>{% endif %}
+      {% if project.video_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the video</a>{% endif %}
+      {% if project.demo_url %}<a class="btn btn-light" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open demo</a>{% endif %}
+      {% if project.github_url %}<a class="btn btn-outline-light" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>{% endif %}
+      {% if user.is_staff %}<a class="btn btn-outline-light" href="{% url 'admin:portfolio_project_change' project.pk %}"><i class="bi bi-pencil"></i> Edit</a>{% endif %}
+    </div>
+  </div>
+</header>
+
+{# Live demo / video, front and centre when available #}
+{% if project.live_embed_url or project.video_embed_url %}
+<section class="pt-5" id="live-demo">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        {% if project.live_embed_url %}
+        <div class="embed-frame">
+          <div class="bar"><span class="live"></span> Live demo: ask it anything</div>
+          <iframe class="ratio-chat" src="{{ project.live_embed_url }}" title="Live demo of {{ project.title }}" loading="lazy"></iframe>
+        </div>
+        {% endif %}
+        {% if project.video_embed_url %}
+        <div class="embed-frame {% if project.live_embed_url %}mt-4{% endif %}">
+          <div class="ratio ratio-16x9">
+            <iframe src="{{ project.video_embed_url }}" title="Video: {{ project.title }}" loading="lazy"
+                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-8">
+
+        {# 3. Business problem #}
+        <div class="section-block pt-0">
+          <h2><span class="num"><i class="bi bi-briefcase"></i></span>The business problem</h2>
+          <p class="{% if project.business_problem|todo %}todo{% endif %}">{{ project.business_problem|linebreaksbr }}</p>
+        </div>
+
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-gear"></i></span>How it works</h2>
+          <p class="{% if project.description|todo %}todo{% endif %}">{{ project.description|linebreaksbr }}</p>
+        </div>
+
+        {# 5. Key features #}
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-stars"></i></span>Key features</h2>
+          <ul class="feature-list">
+            {% for feature in project.features_list %}<li class="{% if feature|todo %}todo{% endif %}">{{ feature }}</li>{% endfor %}
+          </ul>
+        </div>
+
+        {# 6. Role #}
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-person-workspace"></i></span>My role</h2>
+          <p class="{% if project.role|todo %}todo{% endif %}">{{ project.role|linebreaksbr }}</p>
+        </div>
+
+        {# 7. Biggest challenge #}
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-lightning-charge"></i></span>Biggest challenge</h2>
+          <p class="{% if project.challenges|todo %}todo{% endif %}">{{ project.challenges|linebreaksbr }}</p>
+          {% if project.solution %}
+          <div class="callout mt-3">
+            <h3>How I solved it</h3>
+            <p class="mb-0 {% if project.solution|todo %}todo{% endif %}">{{ project.solution|linebreaksbr }}</p>
+          </div>
+          {% endif %}
+        </div>
+
+        {# 8. What I learned #}
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-lightbulb"></i></span>What I learned</h2>
+          <p class="{% if project.lessons_learned|todo %}todo{% endif %}">{{ project.lessons_learned|linebreaksbr }}</p>
+          {% if project.business_impact %}
+          <div class="callout impact mt-3">
+            <h3>Business impact</h3>
+            <p class="mb-0 {% if project.business_impact|todo %}todo{% endif %}">{{ project.business_impact|linebreaksbr }}</p>
+          </div>
+          {% endif %}
+        </div>
+
+        {# 9. Screenshot / visual #}
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-image"></i></span>Screenshots</h2>
+          {% if img %}
+          <div class="visual-frame mb-3"><img src="{{ img }}" alt="Screenshot of {{ project.title }}"></div>
+          {% elif not project.gallery.all %}
+          <div class="visual-empty thumb-placeholder cat-{{ project.category }}"><div><i class="bi {{ project.icon }}"></i><small>[Screenshot coming soon]</small></div></div>
+          {% endif %}
+          {% if project.gallery.all %}
+          <div class="row g-3 gallery">
+            {% for shot in project.gallery.all %}
+            <figure class="col-sm-6 mb-0">
+              <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}" loading="lazy"></a>
+              {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+            </figure>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="sticky-side d-grid gap-3">
+          {# 4. Tools used #}
+          <div class="side-card">
+            <h3>Tools used</h3>
+            {% for tool in project.tools_list %}<span class="chip {% if tool|todo %}todo{% endif %}">{{ tool }}</span>{% endfor %}
+          </div>
+          {# 10. Links #}
+          <div class="side-card">
+            <h3>Links</h3>
+            <div class="d-grid gap-2">
+              {% if project.demo_url %}<a class="btn btn-accent" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Live demo</a>{% endif %}
+              {% if project.github_url %}<a class="btn btn-outline-ink" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub repository</a>{% endif %}
+              {% if not project.demo_url and not project.github_url %}<p class="text-soft small mb-0">Demo shown on this page.</p>{% endif %}
+            </div>
+          </div>
+          {% if project.skills.all %}
+          <div class="side-card">
+            <h3>Skills demonstrated</h3>
+            {% for skill in project.skills.all %}<a class="chip text-decoration-none" href="{% url 'skills' %}">{{ skill.name }}</a>{% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </aside>
+    </div>
+
+    <div class="row g-3 mt-4">
+      <div class="col-6">{% if prev_project %}<a class="pager-link" href="{% url 'project_detail' prev_project.0 %}"><small><i class="bi bi-arrow-left"></i> Previous</small>{{ prev_project.1 }}</a>{% endif %}</div>
+      <div class="col-6 text-end">{% if next_project %}<a class="pager-link" href="{% url 'project_detail' next_project.0 %}"><small>Next <i class="bi bi-arrow-right"></i></small>{{ next_project.1 }}</a>{% endif %}</div>
+    </div>
+  </div>
+</section>
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Projects | {{ site.short_name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Projects</div>
+    <h1 class="mb-2">What I built this semester</h1>
+    <p class="lead mb-0">Each project starts with a business problem. Click one for the full story: tools, my role, challenges and what I learned.</p>
+  </div>
+</header>
+<section class="py-5">
+  <div class="container">
+    <div class="filter-bar d-flex flex-wrap gap-2 mb-4">
+      <a class="btn {% if not active_category %}btn-accent{% else %}btn-outline-ink{% endif %}" href="{% url 'project_list' %}">All</a>
+      {% for value, label in categories %}
+      <a class="btn {% if active_category == value %}btn-accent{% else %}btn-outline-ink{% endif %}" href="?category={{ value }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+    <div class="row g-4">
+      {% for project in projects %}
+      <div class="col-md-6 col-lg-4">{% include "portfolio/_project_card.html" %}</div>
+      {% empty %}
+      <p class="text-soft">No projects in this category yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

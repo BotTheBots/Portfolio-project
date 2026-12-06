@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Inbox | {{ site.short_name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Admin only</div>
+    <h1 class="mb-0">Contact form inbox</h1>
+  </div>
+</header>
+<section class="py-5">
+  <div class="container">
+    {% for m in messages_list %}
+    <div class="side-card mb-3">
+      <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+        <div><strong>{{ m.name }}</strong> · <a href="mailto:{{ m.email }}">{{ m.email }}</a>{% if m.company %} · {{ m.company }}{% endif %}</div>
+        <span class="text-soft small">{{ m.created|date:"M j, Y g:i A" }}</span>
+      </div>
+      <p class="mb-0">{{ m.message|linebreaksbr }}</p>
+    </div>
+    {% empty %}
+    <p class="text-soft">No messages yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

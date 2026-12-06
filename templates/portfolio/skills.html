@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load portfolio_extras %}
+{% block title %}Skills | {{ site.short_name }}{% endblock %}
+{% block content %}
+<header class="page-header">
+  <div class="container">
+    <div class="eyebrow mb-2">Skills</div>
+    <h1 class="mb-2">Tools I've used to build real things</h1>
+    <p class="lead mb-0">Every skill links to the projects where I used it.</p>
+  </div>
+</header>
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      {% for label, items in groups %}
+      <div class="col-lg-6">
+        <div class="side-card h-100">
+          <h3 class="mb-2">{{ label }}</h3>
+          {% for skill in items %}
+          <div class="skill-row">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="fw-semibold">{{ skill.name }}</span>
+              <span class="text-soft small">{{ skill.level }}/5</span>
+            </div>
+            <div class="skill-bar mb-2"><span class="w-{{ skill.level_percent }}"></span></div>
+            {% for project in skill.projects.all %}<a class="chip" href="{{ project.get_absolute_url }}">{{ project.title }}</a>{% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
