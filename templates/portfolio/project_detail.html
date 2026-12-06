@@ -18,6 +18,7 @@
       {% if project.video_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the video</a>{% endif %}
       {% if project.demo_url %}<a class="btn btn-light" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open demo</a>{% endif %}
       {% if project.github_url %}<a class="btn btn-outline-light" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>{% endif %}
+      {% for title, path, note in project.documents %}<a class="btn btn-outline-light" href="{% static path %}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> {{ title }}</a>{% endfor %}
       {% if user.is_staff %}<a class="btn btn-outline-light" href="{% url 'admin:portfolio_project_change' project.pk %}"><i class="bi bi-pencil"></i> Edit</a>{% endif %}
     </div>
   </div>
@@ -137,9 +138,22 @@
             <div class="d-grid gap-2">
               {% if project.demo_url %}<a class="btn btn-accent" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Live demo</a>{% endif %}
               {% if project.github_url %}<a class="btn btn-outline-ink" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub repository</a>{% endif %}
-              {% if not project.demo_url and not project.github_url %}<p class="text-soft small mb-0">Demo shown on this page.</p>{% endif %}
+              {% if not project.demo_url and not project.github_url and not project.documents %}<p class="text-soft small mb-0">Demo shown on this page.</p>{% endif %}
             </div>
           </div>
+          {% if project.documents %}
+          <div class="side-card">
+            <h3>Documentation</h3>
+            <div class="d-grid gap-2">
+              {% for title, path, note in project.documents %}
+              <a class="doc-link" href="{% static path %}" target="_blank" rel="noopener">
+                <i class="bi bi-file-earmark-pdf"></i>
+                <span><strong>{{ title }}</strong>{% if note %}<small>{{ note }}</small>{% endif %}</span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
           {% if project.skills.all %}
           <div class="side-card">
             <h3>Skills demonstrated</h3>

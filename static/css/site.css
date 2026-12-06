@@ -173,6 +173,11 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink
 .pager-link:hover { border-color: var(--accent); color: var(--ink); }
 .pager-link small { color: var(--ink-soft); display: block; }
 
+.doc-link { display: flex; gap: .75rem; align-items: flex-start; padding: .75rem .85rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--ink); }
+.doc-link:hover { border-color: var(--accent); color: var(--ink); }
+.doc-link i { font-size: 1.5rem; color: var(--accent); line-height: 1; }
+.doc-link small { display: block; color: var(--ink-soft); font-size: .8rem; margin-top: .15rem; }
+
 /* ---------- Skills ---------- */
 .skill-row { padding: .7rem 0; border-bottom: 1px solid var(--line); }
 .skill-row:last-child { border-bottom: 0; }

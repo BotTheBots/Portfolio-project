@@ -5,7 +5,7 @@
   <div class="container d-flex flex-wrap justify-content-between align-items-end gap-3">
     <div>
       <div class="eyebrow mb-2">Resume</div>
-      <h1 class="mb-0">{{ site.name }}</h1>
+      <h1 class="mb-0">{{ site.full_name }}</h1>
     </div>
     {% if site.resume_pdf %}<a class="btn btn-accent" href="{% static site.resume_pdf %}" target="_blank" rel="noopener"><i class="bi bi-download"></i> Download PDF</a>{% endif %}
   </div>
@@ -14,27 +14,30 @@
   <div class="container">
     <div class="resume-sheet mx-auto">
       <div class="text-center">
-        <div class="resume-name">{{ site.name }}</div>
+        <div class="resume-name">{{ site.full_name }}</div>
         <p class="text-soft mb-0">{{ site.location }} · <span class="{% if site.email|todo %}todo{% endif %}">{{ site.email }}</span>{% if site.linkedin %} · <a href="{{ site.linkedin }}">LinkedIn</a>{% endif %} · <a href="{{ site.github }}">GitHub</a></p>
       </div>
+      {% if site.profile %}<h2>Career profile</h2>
+      <p class="mb-0">{{ site.profile }}</p>{% endif %}
       {% for label, items in sections %}
       <h2>{{ label }}</h2>
       {% for entry in items %}
       <div class="resume-entry">
         <div class="d-flex flex-wrap justify-content-between">
           <span class="title {% if entry.title|todo %}todo{% endif %}">{{ entry.title }}</span>
-          <span class="meta {% if entry.dates|todo %}todo{% endif %}">{{ entry.dates }}</span>
+          {% if entry.dates %}<span class="meta">{{ entry.dates }}</span>{% endif %}
         </div>
-        <div class="meta {% if entry.organization|todo %}todo{% endif %}">{{ entry.organization }}{% if entry.location %}, {{ entry.location }}{% endif %}</div>
+        <div class="meta">{{ entry.organization }}{% if entry.location %}, {{ entry.location }}{% endif %}</div>
         {% if entry.details_list %}<ul>{% for d in entry.details_list %}<li class="{% if d|todo %}todo{% endif %}">{{ d }}</li>{% endfor %}</ul>{% endif %}
       </div>
       {% endfor %}
       {% endfor %}
       <h2>Projects</h2>
-      <p class="mb-1">Six AI and software projects, each with its own page here:</p>
+      <p class="mb-1">AI and software projects from this semester, each with its own page on this site:</p>
       <ul>{% for p in resume_projects %}<li><a href="{{ p.get_absolute_url }}">{{ p.title }}</a></li>{% endfor %}</ul>
-      <h2>Technical skills</h2>
+      <h2>Skills</h2>
       <div>{% for skill in skills %}<span class="chip">{{ skill.name }}</span>{% endfor %}</div>
+      <p class="mt-2 mb-0"><strong>Languages:</strong> English (native), Hungarian (advanced)</p>
     </div>
   </div>
 </section>

@@ -56,3 +56,8 @@ class PortfolioPagesTests(TestCase):
     def test_load_portfolio_is_repeatable(self):
         call_command("load_portfolio", verbosity=0)
         self.assertEqual(Project.objects.count(), 6)
+
+    def test_rally_page_links_its_pdfs(self):
+        response = self.client.get("/projects/rally-pickleball-league/")
+        self.assertContains(response, "Rally_How_the_Code_Works.pdf")
+        self.assertContains(response, "Rally_User_Guide.pdf")

@@ -7,27 +7,40 @@ Remove every [TODO] before the mock interview.
 """
 
 SITE = {
-    "name": "Botond Vasváry",
-    "short_name": "Boti Vasváry",
+    "name": "Botond Vasvary",
+    "full_name": "Botond M. Vasvary",
+    "short_name": "Botond Vasvary",
     "headline": "Finance & MIS student building AI tools that solve real business problems",
     "intro": (
-        "I'm a Finance and Management Information Systems double major at Baylor University. "
+        "I'm a Finance and Management Information Systems double major at Baylor University (4.0 GPA). "
         "This semester I built six AI projects, from a customer-service chatbot to an automated "
         "scheduling system and a machine learning model, each aimed at a concrete business problem."
     ),
     "location": "Waco, Texas",
-    "email": "[TODO: your email]",
-    "linkedin": "",          # e.g. https://www.linkedin.com/in/your-name
+    "email": "Botond.vasvary@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/botond-vasvary/",
     "github": "https://github.com/BotTheBots",
     "resume_pdf": "",        # e.g. "docs/Botond_Vasvary_Resume.pdf" (put the file in static/docs/)
+    # Career profile shown at the top of the Resume page (merged from my BA and Finance resumes).
+    "profile": (
+        "Finance and Management Information Systems student at Baylor University with a 4.0 GPA and "
+        "experience in financial due diligence, operational analysis, and leading data-driven research "
+        "operations. Proven ability to analyze complex information, document and improve processes, and "
+        "turn data into actionable insights for decision-makers. Skilled in Excel, SQL, and Python, with "
+        "interests in corporate finance, business analysis, and technology solutions."
+    ),
     "photo": "",             # e.g. "img/headshot.jpg" (put the file in static/img/)
 }
 
 ABOUT = {
     "paragraphs": [
-        "I grew up in Budapest, Hungary, and came to Baylor University to study Finance and "
-        "Management Information Systems. I like working where the numbers meet the technology: "
-        "understanding what a business needs, then building the tool that does it.",
+        "I'm a Finance and Management Information Systems double major at Baylor University with a "
+        "4.0 GPA. I like working where the numbers meet the technology: understanding what a business "
+        "needs, then building the tool that does it.",
+        "As Lead Undergraduate Research Assistant at Baylor, I lead a team of 8 researchers running "
+        "about 15 studies a week, writing the procedures and quality checks that keep the data "
+        "consistent. Before that, as a summer intern at I-CELL in Budapest, I reviewed financial, legal "
+        "and operational due diligence materials for a cross-border acquisition.",
         "My long-term goal is to lead in the airline industry on the finance side. I'm drawn to "
         "aviation because it combines tight margins, complex operations and huge amounts of data, "
         "exactly the kind of problems AI and automation can help with.",
@@ -35,9 +48,10 @@ ABOUT = {
         "or what you're looking for next (internship, role, city).]",
     ],
     "highlights": [
-        ("bi-mortarboard", "Baylor University", "B.B.A. Finance & MIS"),
+        ("bi-mortarboard", "Baylor University", "B.B.A. Finance & MIS · 4.0 GPA · May 2028"),
+        ("bi-award", "Best Presenter Award", "Ethics Case Competition, 2025"),
         ("bi-airplane", "Aviation finance", "Long-term career focus"),
-        ("bi-translate", "Languages", "[TODO: e.g. Hungarian (native), English (fluent)]"),
+        ("bi-translate", "Languages", "English (native), Hungarian (advanced)"),
     ],
 }
 
@@ -184,30 +198,42 @@ PROJECTS = [
         "order": 6,
         "summary": "A full Django web app that runs pickleball leagues and tournaments: rosters, "
                    "automatic schedules across shared courts, verified scores, standings and brackets.",
-        "business_problem": "Recreational leagues are usually run on spreadsheets and group chats. "
-                            "Organizers spend hours building schedules by hand, courts get double "
-                            "booked, and score disputes are hard to settle. Rally replaces all of "
-                            "that with one site that players join with a code.",
+        "business_problem": "The client ran pickleball leagues on an app called Swish, which capped "
+                            "leagues at about 12 games, couldn't share a fixed number of courts between "
+                            "several divisions, had no time element (like a 4-week season) and had no "
+                            "way to verify the scores players entered. That left the organizer building "
+                            "schedules by hand. Rally replaces that manual work: the organizer enters "
+                            "players and a few settings, and the app does the rest.",
         "description": "Organizers create a competition with levels and divisions, and players join "
                        "with a join code or QR code. When sign-ups close, Rally builds teams and a "
                        "full season schedule, packing matches onto the available courts so no "
                        "player is double booked. Players enter scores on game day, the opposing "
                        "team confirms or disputes them, and standings and playoff brackets update "
                        "automatically.",
-        "tools_used": "Python, Django, SQLite, HTML/CSS, JavaScript, WhiteNoise, Render, Git/GitHub, VS Code",
+        "tools_used": "Python, Django, SQLite, HTML/CSS, JavaScript, Claude Code, WhiteNoise, Render, Git/GitHub, VS Code",
         "key_features": "Automatic round-robin and scramble scheduling across a limited number of courts\n"
                         "Join and spectator codes with QR codes, so players sign up from their phones\n"
                         "Score entry with opponent confirmation and disputes\n"
                         "Live standings and elimination brackets with automatic seeding and byes\n"
                         "Player accounts with career stats and match history\n"
-                        "Security: role-based access, brute-force limits, Content Security Policy",
-        "role": "I designed and built the whole application: data models, the scheduling engine, "
-                "all pages and the Render deployment. [TODO: confirm, or note teammates.]",
-        "challenges": "Building a schedule that fits every division onto a limited number of shared "
-                      "courts without ever booking one player into two overlapping matches.",
-        "solution": "I wrote a dedicated scheduling engine that rotates opponents with the circle "
-                    "method, gives courts to the divisions with the most games per night, and runs "
-                    "larger divisions in waves. [TODO: check this matches how you'd explain it.]",
+                        "Security: role-based access, brute-force limits, Content Security Policy\n"
+                        "82 automated tests covering scheduling, scoring, brackets and security",
+        "role": "I built the entire application myself, using Claude Code as an AI coding partner: "
+                "gathering the client's requirements, designing the data model, the scheduling engine, "
+                "score verification, brackets, security, 82 automated tests and the Render deployment. "
+                "I also wrote a code walkthrough and a user guide (both downloadable on this page).",
+        "challenges": "Scheduling every game (who, when and on which court) for up to 12 divisions "
+                      "sharing 8 courts, where each division has its own match length and court limit, "
+                      "and one person may play in two divisions but can never be on two courts at once.",
+        "solution": "I built a three-step scheduling engine. (1) Matchups: a round-robin \"circle "
+                    "method\" whose rotation continues week to week, so teams stay fixed while opponents "
+                    "change; in scramble the same method runs on players, so everyone partners with "
+                    "everyone once a night. (2) Availability: teams with an absent player sit out that "
+                    "week. (3) Court packing: the engine steps through the night minute by minute, and "
+                    "divisions take turns claiming free courts up to their cap. A game starts only when "
+                    "its court and all four people are free for the whole match, so nobody is double "
+                    "booked, and games that don't fit wait for the next slot, so everyone still plays. "
+                    "A preview shows the result before anything is saved, and played weeks are never rebuilt.",
         "lessons_learned": "[TODO: e.g. how to split a large Django project into apps, write tests, "
                            "and secure a site before putting it on the public internet.]",
         "business_impact": "",
@@ -216,6 +242,12 @@ PROJECTS = [
         "demo_url": "",   # [TODO: https://your-app.onrender.com]
         "video_embed_url": "",
         "live_embed_url": "",
+        "documents": [
+            ["How the code works (PDF)", "docs/rally/Rally_How_the_Code_Works.pdf",
+             "20-page walkthrough: architecture, data model, scheduling engine, security, tests"],
+            ["User guide (PDF)", "docs/rally/Rally_User_Guide.pdf",
+             "14-page guide for organizers, players and spectators"],
+        ],
         "gallery": [],
     },
 ]
@@ -235,20 +267,38 @@ SKILLS = [
     ("Django", "web", 4, ["rally-pickleball-league"]),
     ("HTML, CSS & Bootstrap", "web", 3, ["rally-pickleball-league"]),
     ("Deployment (Render)", "web", 3, ["rally-pickleball-league"]),
-    # [TODO: the business skills below are guesses: check the names and levels]
-    ("Financial analysis", "business", 3, []),
-    ("Excel", "business", 4, []),
-    ("Power BI", "business", 3, []),
-    ("Business process analysis", "business", 3, ["n8n-handyman-scheduler"]),
+    ("SQL", "programming", 3, []),
+    # Business skills from my resumes. [Levels are estimates: adjust if needed]
+    ("Microsoft Excel (MOS certified)", "business", 5, []),
+    ("Financial analysis & due diligence", "business", 3, []),
+    ("Data analysis", "business", 4, ["machine-learning-model"]),
+    ("Process optimization & SOP development", "business", 4, ["n8n-handyman-scheduler"]),
+    ("Requirements documentation", "business", 3, ["rally-pickleball-league"]),
+    ("Stakeholder communication", "business", 4, []),
 ]
 
 # Resume entries: kind (education / work / leadership), title, organization, location, dates, bullets.
 EXPERIENCE = [
-    ("education", "B.B.A. in Finance and Management Information Systems", "Baylor University",
-     "Waco, TX", "[TODO: Expected May 20XX]",
-     "[TODO: GPA, honors, relevant coursework, e.g. Advanced Python, Corporate Finance]"),
-    ("work", "[TODO: role]", "[TODO: company]", "", "[TODO: dates]",
-     "[TODO: bullet]\n[TODO: bullet]"),
-    ("leadership", "[TODO: club / activity]", "[TODO]", "", "[TODO: dates]",
-     "[TODO: bullet]"),
+    ("education", "Bachelor of Business Administration, Finance & Management Information Systems",
+     "Baylor University", "Waco, TX", "Expected May 2028",
+     "GPA: 4.0\n"
+     "Dean's Academic Honors List: Fall 2024 – Spring 2026\n"
+     "Ethics Case Competition – Best Presenter Award (2025)"),
+    ("work", "Lead Undergraduate Research Assistant", "Baylor University", "Waco, TX",
+     "Jan 2026 – Present",
+     "Lead a team of 8 researchers coordinating the execution of about 15 studies weekly, ensuring efficient operations and on-time project completion\n"
+     "Oversee data collection and quality control procedures across concurrent projects to maintain data accuracy and consistency\n"
+     "Analyze research literature and qualitative data to develop structured datasets\n"
+     "Developed and implemented standard operating procedures that improved workflow consistency and efficiency\n"
+     "Coordinate communication among team members, participants and faculty stakeholders to keep projects on schedule\n"
+     "Partner with faculty to assess project performance, track progress and support data-driven decisions"),
+    ("work", "Summer Administrative Intern", "I-CELL", "Budapest, Hungary", "Summer 2023",
+     "Analyzed financial, legal and operational due diligence materials for a cross-border acquisition\n"
+     "Reviewed transaction documents to identify financial and operational risks\n"
+     "Supported transaction analysis through advisor evaluation, documentation review and business research\n"
+     "Prepared executive briefing materials summarizing negotiations and key business considerations\n"
+     "Assessed operational performance drivers to support strategic decision-making"),
+    ("leadership", "B&I LLC Leadership Council", "Baylor University", "", "", ""),
+    ("leadership", "Student for Environmental Equity", "Baylor University", "", "", ""),
+    ("leadership", "BGS Honor Society", "Baylor University", "", "", ""),
 ]
