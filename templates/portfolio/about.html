@@ -26,6 +26,25 @@
         {% for paragraph in about.paragraphs %}
         <p class="fs-5 lh-lg {% if paragraph|todo %}todo{% endif %}">{{ paragraph }}</p>
         {% endfor %}
+        {% with we=about.work_eligibility %}{% if we %}
+        <div class="eligibility-card mt-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <i class="bi bi-briefcase-fill text-accent"></i>
+            <h2 class="h5 mb-0">{{ we.headline }}</h2>
+          </div>
+          <div class="row g-3">
+            {% for icon, place, note in we.regions %}
+            <div class="col-md-4">
+              <div class="eligibility-item h-100">
+                <i class="bi {{ icon }}"></i>
+                <div class="fw-bold mt-2">{{ place }}</div>
+                <div class="text-soft small">{{ note }}</div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}{% endwith %}
         <div class="d-flex flex-wrap gap-2 mt-4">
           <a class="btn btn-accent" href="{% url 'project_list' %}">See my projects</a>
           <a class="btn btn-outline-ink" href="{% url 'resume' %}">View resume</a>

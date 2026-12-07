@@ -201,6 +201,11 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink
 .highlight-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; gap: .9rem; align-items: flex-start; }
 .highlight-card i { font-size: 1.5rem; color: var(--accent); }
 
+.text-accent { color: var(--accent); }
+.eligibility-card { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.4rem; background: var(--surface); }
+.eligibility-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.eligibility-item i { font-size: 1.4rem; color: var(--navy); }
+
 /* ---------- Contact ---------- */
 .contact-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; background: #fff; }
 .contact-line { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; }

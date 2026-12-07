@@ -52,7 +52,19 @@ ABOUT = {
         ("bi-award", "Best Presenter Award", "Ethics Case Competition, 2025"),
         ("bi-airplane", "Aviation finance", "Long-term career focus"),
         ("bi-translate", "Languages", "English (native), Hungarian (advanced)"),
+        ("bi-passport", "Citizenship", "United States & Hungary (EU)"),
     ],
+    # Work eligibility: no visa or sponsorship needed in any of these countries.
+    "work_eligibility": {
+        "headline": "Authorized to work in 32 countries, no visa sponsorship needed",
+        "regions": [
+            ("bi-flag", "United States", "U.S. citizen"),
+            ("bi-stars", "All 27 European Union countries",
+             "Hungarian citizen, so an EU citizen with the right to live and work anywhere in the EU"),
+            ("bi-globe-europe-africa", "Norway, Iceland, Liechtenstein & Switzerland",
+             "Covered by the same free-movement rules through the EEA and the EU–Swiss agreement"),
+        ],
+    },
 }
 
 PROJECTS = [
