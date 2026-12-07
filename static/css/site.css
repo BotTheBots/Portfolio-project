@@ -206,6 +206,47 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink
 .eligibility-item { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
 .eligibility-item i { font-size: 1.4rem; color: var(--navy); }
 
+/* ---------- Journey globe (About page) ---------- */
+.journey { background: var(--surface); border-top: 1px solid var(--line); }
+.globe-wrap { position: relative; max-width: 520px; margin: 0 auto; }
+#globe { width: 100%; aspect-ratio: 1; cursor: grab; touch-action: none; }
+#globe:active { cursor: grabbing; }
+#globe svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.globe-hint { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); font-size: .78rem; color: var(--ink-soft); background: rgba(255,255,255,.85); padding: .2rem .65rem; border-radius: 99px; pointer-events: none; }
+.globe-sphere { fill: url(#ocean); }
+.globe-halo { fill: none; stroke: rgba(11,31,58,.12); stroke-width: 10; }
+.globe-graticule { fill: none; stroke: rgba(255,255,255,.08); stroke-width: .6; }
+.globe-land { fill: #2c4a74; stroke: rgba(255,255,255,.18); stroke-width: .4; }
+.globe-land.lived { fill: #c8102e; fill-opacity: .55; }
+.globe-land.lived.current { fill-opacity: .9; }
+.globe-route { fill: none; stroke: #f5c451; stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+.globe-marker { cursor: pointer; }
+.globe-marker circle.dot { fill: #fff; stroke: var(--accent); stroke-width: 3; transition: r .2s; }
+.globe-marker.active circle.dot { fill: var(--accent); stroke: #fff; }
+.globe-marker circle.pulse { fill: none; stroke: #fff; stroke-width: 2; opacity: 0; }
+.globe-marker.active circle.pulse { animation: globe-pulse 1.6s ease-out infinite; }
+.globe-marker text { font: 700 10px Inter, sans-serif; fill: var(--accent); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.globe-marker.active text { fill: #fff; }
+.globe-label { font: 600 13px Inter, sans-serif; fill: #fff; paint-order: stroke; stroke: rgba(11,31,58,.9); stroke-width: 4px; pointer-events: none; }
+@keyframes globe-pulse { 0% { r: 9; opacity: .9; } 100% { r: 24; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .globe-marker.active circle.pulse { animation: none; } }
+
+.journey-list { list-style: none; padding: 0; margin: 0; position: relative; }
+.journey-list::before { content: ""; position: absolute; left: 19px; top: 22px; bottom: 22px; width: 2px; background: var(--line); }
+.journey-item { display: flex; gap: 1rem; width: 100%; text-align: left; background: transparent; border: 1px solid transparent; border-radius: 12px; padding: .75rem .9rem .75rem 0; position: relative; color: inherit; transition: background .2s, border-color .2s; }
+.journey-item:hover { background: #fff; border-color: var(--line); }
+.journey-item.is-active { background: #fff; border-color: var(--line); box-shadow: 0 8px 24px rgba(15,23,42,.07); }
+.journey-num { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #fff; border: 2px solid var(--accent); color: var(--accent); position: relative; z-index: 1; margin-left: 0; }
+.journey-item.is-active .journey-num { background: var(--accent); color: #fff; }
+.journey-body { display: block; flex: 1; }
+.journey-top { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
+.journey-years { font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+.journey-title { display: block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-top: .1rem; }
+.journey-detail { display: none; color: #334155; font-size: .93rem; margin-top: .35rem; }
+.journey-item.is-active .journey-detail { display: block; }
+.journey-item:not(.is-active) .journey-detail { display: none; }
+@media (scripting: none) { .journey-detail { display: block !important; } }
+
 /* ---------- Contact ---------- */
 .contact-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; background: #fff; }
 .contact-line { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; }

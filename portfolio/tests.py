@@ -61,3 +61,9 @@ class PortfolioPagesTests(TestCase):
         response = self.client.get("/projects/rally-pickleball-league/")
         self.assertContains(response, "Rally_How_the_Code_Works.pdf")
         self.assertContains(response, "Rally_User_Guide.pdf")
+
+    def test_about_page_has_journey_globe(self):
+        response = self.client.get(reverse("about"))
+        self.assertContains(response, 'id="places-data"')
+        self.assertContains(response, "Abu Dhabi")
+        self.assertContains(response, "globe.js")

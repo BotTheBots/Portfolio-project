@@ -41,16 +41,20 @@ ABOUT = {
         "about 15 studies a week, writing the procedures and quality checks that keep the data "
         "consistent. Before that, as a summer intern at I-CELL in Budapest, I reviewed financial, legal "
         "and operational due diligence materials for a cross-border acquisition.",
-        "My long-term goal is to lead in the airline industry on the finance side. I'm drawn to "
-        "aviation because it combines tight margins, complex operations and huge amounts of data, "
-        "exactly the kind of problems AI and automation can help with.",
-        "[TODO: one or two sentences in your own words: what you enjoyed most this semester, "
-        "or what you're looking for next (internship, role, city).]",
+        "Throughout this semester, I have gained a deeper understanding of the fundamental principles "
+        "behind artificial intelligence, including how various AI systems and models operate and their "
+        "practical applications. Through hands-on learning, I had the opportunity to apply these concepts "
+        "and develop several engaging projects, which are showcased throughout this website.",
+        "Looking ahead, my ultimate career goal is to work for a global organization, particularly within "
+        "the aviation industry, where I can pursue my passion for international business and cross-cultural "
+        "collaboration. I hope to leverage my academic background in Management Information Systems (MIS) "
+        "and Finance to bridge the gap between technology and business strategy, contributing to innovative "
+        "solutions and meaningful international cooperation.",
     ],
     "highlights": [
         ("bi-mortarboard", "Baylor University", "B.B.A. Finance & MIS · 4.0 GPA · May 2028"),
         ("bi-award", "Best Presenter Award", "Ethics Case Competition, 2025"),
-        ("bi-airplane", "Aviation finance", "Long-term career focus"),
+        ("bi-airplane", "Aviation industry", "Long-term career focus"),
         ("bi-translate", "Languages", "English (native), Hungarian (advanced)"),
         ("bi-passport", "Citizenship", "United States & Hungary (EU)"),
     ],
@@ -66,6 +70,32 @@ ABOUT = {
         ],
     },
 }
+
+# Everywhere I've lived, in order. Shown on the interactive globe on the About page.
+# country_id = the country's ISO numeric code (used to highlight it on the map).
+PLACES = [
+    {"city": "Tulsa", "country": "United States", "country_id": "840",
+     "lat": 36.154, "lon": -95.993, "years": "2005 – 2006",
+     "title": "Where it started",
+     "detail": "Born in Tulsa, Oklahoma, in 2005, and lived here for about a year."},
+    {"city": "Tunis", "country": "Tunisia", "country_id": "788",
+     "lat": 36.853, "lon": 10.270, "years": "2006 – 2012",
+     "title": "First school",
+     "detail": "Six years in Tunisia, where I started school at the American Cooperative School of Tunis (ACST)."},
+    {"city": "Abu Dhabi", "country": "United Arab Emirates", "country_id": "784",
+     "lat": 24.420, "lon": 54.580, "years": "2012 – 2022",
+     "title": "Ten years in the Gulf",
+     "detail": "Grades 1 through 10 at GEMS American Academy (GAA) in Abu Dhabi."},
+    {"city": "Budapest", "country": "Hungary", "country_id": "348",
+     "lat": 47.569, "lon": 18.900, "years": "2022 – 2024",
+     "title": "IB and graduation",
+     "detail": "Finished high school (grades 11 and 12) at the American International School of Budapest (AISB) "
+               "in Nagykovácsi, in the IB program. Graduated in 2024."},
+    {"city": "Waco", "country": "United States", "country_id": "840",
+     "lat": 31.549, "lon": -97.113, "years": "2024 – present",
+     "title": "Baylor University",
+     "detail": "Studying Finance and Management Information Systems at Baylor. Graduating in May 2028."},
+]
 
 PROJECTS = [
     {

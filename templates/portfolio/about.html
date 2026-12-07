@@ -54,4 +54,53 @@
     </div>
   </div>
 </section>
+
+{% if places %}
+<section class="journey py-5" id="journey">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+      <div>
+        <div class="eyebrow mb-2">My journey</div>
+        <h2 class="mb-1">{{ places|length }} cities, 4 countries, 4 continents</h2>
+        <p class="text-soft mb-0">Drag the globe to spin it, or click a place to fly there.</p>
+      </div>
+      <button type="button" class="btn btn-accent" id="journey-play"><i class="bi bi-play-fill"></i> Play my journey</button>
+    </div>
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6">
+        <div class="globe-wrap">
+          <div id="globe" data-map-url="{% static 'vendor/globe/countries-110m.json' %}" role="img"
+               aria-label="Interactive globe showing the places Botond has lived"></div>
+          <div class="globe-hint"><i class="bi bi-hand-index"></i> Drag to rotate</div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <ol class="journey-list">
+          {% for place in places %}
+          <li>
+            <button type="button" class="journey-item{% if forloop.last %} is-active{% endif %}" data-index="{{ forloop.counter0 }}">
+              <span class="journey-num">{{ forloop.counter }}</span>
+              <span class="journey-body">
+                <span class="journey-top"><strong>{{ place.city }}, {{ place.country }}</strong><span class="journey-years">{{ place.years }}</span></span>
+                <span class="journey-title">{{ place.title }}</span>
+                <span class="journey-detail">{{ place.detail }}</span>
+              </span>
+            </button>
+          </li>
+          {% endfor %}
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+{{ places|json_script:"places-data" }}
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if places %}
+<script src="{% static 'vendor/globe/d3.min.js' %}"></script>
+<script src="{% static 'vendor/globe/topojson-client.min.js' %}"></script>
+<script src="{% static 'js/globe.js' %}"></script>
+{% endif %}
 {% endblock %}

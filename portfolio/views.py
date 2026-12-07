@@ -21,7 +21,7 @@ def home(request):
 
 
 def about(request):
-    return render(request, "portfolio/about.html", {"about": content.ABOUT})
+    return render(request, "portfolio/about.html", {"about": content.ABOUT, "places": content.PLACES})
 
 
 def project_list(request):
