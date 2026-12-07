@@ -72,7 +72,7 @@ def resume(request):
             sections.append((label, items))
     return render(request, "portfolio/resume.html", {
         "sections": sections,
-        "skills": Skill.objects.order_by("-level", "name")[:12],
+        "skills": Skill.objects.all(),
         "resume_projects": published_projects(),
     })
 

@@ -35,8 +35,8 @@ class Command(BaseCommand):
         Project.objects.exclude(slug__in=slugs).update(published=False)
 
         Skill.objects.all().delete()
-        for i, (name, category, level, project_slugs) in enumerate(content.SKILLS):
-            skill = Skill.objects.create(name=name, category=category, level=level, order=i)
+        for i, (name, category, project_slugs, experience) in enumerate(content.SKILLS):
+            skill = Skill.objects.create(name=name, category=category, experience=experience, order=i)
             skill.projects.set(Project.objects.filter(slug__in=project_slugs))
 
         Experience.objects.all().delete()

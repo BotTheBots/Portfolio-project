@@ -99,8 +99,9 @@ class Skill(models.Model):
 
     name = models.CharField(max_length=80, unique=True)
     category = models.CharField(max_length=20, choices=Category.choices)
-    level = models.PositiveSmallIntegerField(default=3, help_text="1 (familiar) to 5 (expert)")
     projects = models.ManyToManyField(Project, blank=True, related_name="skills")
+    experience = models.CharField(max_length=200, blank=True,
+                                  help_text="Where else I used it (job, certification, coursework)")
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:
@@ -108,10 +109,6 @@ class Skill(models.Model):
 
     def __str__(self):
         return self.name
-
-    @property
-    def level_percent(self):
-        return max(1, min(self.level, 5)) * 20
 
 
 class Experience(models.Model):

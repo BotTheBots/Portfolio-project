@@ -5,7 +5,7 @@
   <div class="container">
     <div class="eyebrow mb-2">Skills</div>
     <h1 class="mb-2">Tools I've used to build real things</h1>
-    <p class="lead mb-0">Every skill links to the projects where I used it.</p>
+    <p class="lead mb-0">Each skill links to the projects where I used it. Click one to see the work.</p>
   </div>
 </header>
 <section class="py-5">
@@ -17,12 +17,11 @@
           <h3 class="mb-2">{{ label }}</h3>
           {% for skill in items %}
           <div class="skill-row">
-            <div class="d-flex justify-content-between mb-1">
-              <span class="fw-semibold">{{ skill.name }}</span>
-              <span class="text-soft small">{{ skill.level }}/5</span>
-            </div>
-            <div class="skill-bar mb-2"><span class="w-{{ skill.level_percent }}"></span></div>
-            {% for project in skill.projects.all %}<a class="chip" href="{{ project.get_absolute_url }}">{{ project.title }}</a>{% endfor %}
+            <div class="fw-semibold mb-1">{{ skill.name }}</div>
+            {% with projects=skill.projects.all %}
+            {% if projects %}<div class="skill-evidence"><span class="label">Used in</span><span class="items">{% for project in projects %}<a class="chip" href="{{ project.get_absolute_url }}">{{ project.title }}</a>{% endfor %}</span></div>{% endif %}
+            {% if skill.experience %}<div class="skill-evidence"><span class="label">{% if projects %}Also{% else %}Where{% endif %}</span><span class="items text-soft small">{{ skill.experience }}</span></div>{% endif %}
+            {% endwith %}
           </div>
           {% endfor %}
         </div>

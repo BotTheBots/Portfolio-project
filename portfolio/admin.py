@@ -30,8 +30,8 @@ class ProjectAdmin(admin.ModelAdmin):
 
 @admin.register(Skill)
 class SkillAdmin(admin.ModelAdmin):
-    list_display = ("name", "category", "level", "order")
-    list_editable = ("level", "order")
+    list_display = ("name", "category", "experience", "order")
+    list_editable = ("order",)
     list_filter = ("category",)
     filter_horizontal = ("projects",)
 
