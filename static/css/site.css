@@ -166,7 +166,7 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink
 .ratio-chat { height: 560px; }
 .visual-empty { aspect-ratio: 16/9; display: grid; place-items: center; text-align: center; color: #fff; font-size: 3.5rem; border-radius: var(--radius); }
 .visual-empty small { display: block; font-size: .9rem; opacity: .85; margin-top: .4rem; }
-.gallery img { border-radius: 10px; border: 1px solid var(--line); width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.gallery img { border-radius: 10px; border: 1px solid var(--line); width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #fafafa; }
 .gallery figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: .35rem; }
 
 .pager-link { display: block; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; text-decoration: none; color: var(--ink); height: 100%; }

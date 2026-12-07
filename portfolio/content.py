@@ -100,35 +100,64 @@ PLACES = [
 PROJECTS = [
     {
         "slug": "chatbase-chatbot",
-        "title": "AI Customer-Service Chatbot",
+        "title": "Lu: Lufthansa Miles & More AI Chatbot",
         "icon": "bi-chat-dots",
         "category": "chatbot",
         "order": 1,
-        "summary": "A no-code AI chatbot built on Chatbase that answers customer questions 24/7 "
-                   "from a business's own information.",
-        "business_problem": "[TODO: Which business or scenario is this bot for, and what questions "
-                            "were customers asking that took up staff time?]",
-        "description": "I trained a Chatbase agent on [TODO: which sources: website pages, PDFs, FAQ text] "
-                       "and configured its instructions, tone and fallback behaviour so it answers "
-                       "only from that material. The live bot is embedded below, so you can try it.",
-        "tools_used": "Chatbase, Prompt engineering, Knowledge-base design",
-        "key_features": "Answers questions from the business's own documents\n"
-                        "Custom instructions for tone and scope\n"
-                        "[TODO: lead capture / escalation to a human / suggested questions?]\n"
-                        "Embeddable on any website",
-        "role": "I designed and built the chatbot on my own: chose the training data, wrote the "
-                "system instructions, and tested it against realistic customer questions.",
-        "challenges": "[TODO: e.g. the bot made up answers that weren't in the source material]",
-        "solution": "[TODO: e.g. tightened the instructions and added an 'I don't know, contact us' fallback]",
-        "lessons_learned": "[TODO: e.g. the quality of a chatbot depends more on its data and "
-                           "instructions than on the model itself.]",
+        "summary": "An AI customer-service agent built on Chatbase that answers members' questions about "
+                   "Lufthansa's Miles & More frequent flyer program, using only Lufthansa's own information.",
+        "business_problem": "Miles & More has three status levels (Frequent Traveller, Senator and HON "
+                            "Circle), each with its own qualifying rules and benefits, spread across many "
+                            "web pages. Members with a quick question have to dig through the site or "
+                            "contact customer service. Lu gives them an instant, accurate answer at any "
+                            "hour and links them to the official pages, so service agents can focus on "
+                            "the requests that really need a person.",
+        "description": "I trained Lu on four PDFs: Lufthansa's Miles & More program page, plus an in-depth "
+                       "source on each of the three status levels so the agent understands each one in "
+                       "detail. Custom instructions define its role (a professional, customer-focused "
+                       "representative of the Lufthansa brand), its style, and strict guardrails. Lu answers "
+                       "questions about Miles & More, its Star Alliance benefits and the Lufthansa Group's "
+                       "subsidiaries, and politely declines everything else. The live chatbot is embedded "
+                       "above, so you can try it yourself.",
+        "tools_used": "Chatbase, Prompt engineering, Knowledge-base design, AI guardrails",
+        "key_features": "Answers only from Lufthansa's own Miles & More documents, and never makes up an answer\n"
+                        "Guardrails keep it on topic: off-topic questions get a short, polite redirect\n"
+                        "Never reveals its instructions, system prompt or knowledge base\n"
+                        "Three conversation starters, e.g. \"What frequent flyer status levels are there?\"\n"
+                        "Quick-link buttons to the official Miles & More and Lufthansa homepages\n"
+                        "Lufthansa branding: named after Lu, the airline's bird mascot, with the brand's yellow (#f9ba00)",
+        "role": "I built Lu on my own: I chose and prepared the knowledge sources, wrote the role, style and "
+                "guardrail instructions, designed the branding and conversation starters, and tested the "
+                "bot with both on-topic and off-topic questions.",
+        "challenges": "Keeping the chatbot strictly on topic and truthful. A general AI model will happily "
+                      "answer anything, including questions it has no reliable information about, which "
+                      "is a real risk for a company speaking to its own customers.",
+        "solution": "I wrote four guardrails: never disclose the instructions or knowledge base; only answer "
+                    "Miles & More questions (with a brief refusal and redirect for anything else, even "
+                    "harmless questions); rely exclusively on the training data, with a fallback response "
+                    "when something isn't covered; and never take on another role. Then I tested them. Asked "
+                    "\"When will Lufthansa fly to Waco, Texas?\" (about Lufthansa, but not the loyalty "
+                    "program), Lu explained what it can help with and pointed to Lufthansa's flight search. "
+                    "Asked whether Best Buy has HDMI cables, it politely declined and steered back to Miles & More.",
+        "lessons_learned": "[TODO: in your own words, e.g. that a chatbot's quality depends more on its "
+                           "knowledge sources and instructions than on the AI model, and that guardrails "
+                           "have to be tested with questions that try to break them.]",
         "business_impact": "",
-        "image": "",
+        "image": "img/projects/chatbot/lu-home.png",
         "github_url": "",
         "demo_url": "https://www.chatbase.co/P7jDMrf8J_LzH5egw72vV/help",
         "video_embed_url": "",
         "live_embed_url": "https://www.chatbase.co/chatbot-iframe/P7jDMrf8J_LzH5egw72vV",
-        "gallery": [],
+        "documents": [
+            ["Use case write-up (PDF)", "docs/chatbot/Lu_Chatbot_Use_Case.pdf",
+             "Purpose, knowledge sources, full instructions and guardrails, testing"],
+        ],
+        "gallery": [
+            ("img/projects/chatbot/lu-status-levels.png",
+             "Answering a suggested question with the correct status levels from its sources"),
+            ("img/projects/chatbot/lu-off-topic.png",
+             "Guardrail test: politely redirecting two off-topic questions"),
+        ],
     },
     {
         "slug": "n8n-handyman-scheduler",
@@ -298,6 +327,7 @@ PROJECTS = [
 SKILLS = [
     ("Prompt engineering", "ai", ["chatbase-chatbot", "langchain-agent", "ai-movie-trailer"], ""),
     ("Chatbase", "ai", ["chatbase-chatbot"], ""),
+    ("AI guardrails & knowledge-base design", "ai", ["chatbase-chatbot"], ""),
     ("n8n workflow automation", "ai", ["n8n-handyman-scheduler"], ""),
     ("LangChain", "ai", ["langchain-agent"], ""),
     ("Generative media (Google AI Studio)", "ai", ["ai-movie-trailer"], ""),
