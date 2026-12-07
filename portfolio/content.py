@@ -29,7 +29,7 @@ SITE = {
         "turn data into actionable insights for decision-makers. Skilled in Excel, SQL, and Python, with "
         "interests in corporate finance, business analysis, and technology solutions."
     ),
-    "photo": "",             # e.g. "img/headshot.jpg" (put the file in static/img/)
+    "photo": "img/headshot.jpg",
 }
 
 ABOUT = {
