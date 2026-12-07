@@ -125,7 +125,7 @@ PROJECTS = [
                         "Never reveals its instructions, system prompt or knowledge base\n"
                         "Three conversation starters, e.g. \"What frequent flyer status levels are there?\"\n"
                         "Quick-link buttons to the official Miles & More and Lufthansa homepages\n"
-                        "Lufthansa branding: named after Lu, the airline's bird mascot, with the brand's yellow (#f9ba00)",
+                        "Lufthansa branding: named after Lu, the airline's bird mascot",
         "role": "I built Lu on my own: I chose and prepared the knowledge sources, wrote the role, style and "
                 "guardrail instructions, designed the branding and conversation starters, and tested the "
                 "bot with both on-topic and off-topic questions.",
@@ -139,9 +139,15 @@ PROJECTS = [
                     "\"When will Lufthansa fly to Waco, Texas?\" (about Lufthansa, but not the loyalty "
                     "program), Lu explained what it can help with and pointed to Lufthansa's flight search. "
                     "Asked whether Best Buy has HDMI cables, it politely declined and steered back to Miles & More.",
-        "lessons_learned": "[TODO: in your own words, e.g. that a chatbot's quality depends more on its "
-                           "knowledge sources and instructions than on the AI model, and that guardrails "
-                           "have to be tested with questions that try to break them.]",
+        "lessons_learned": "I learned that the quality of a chatbot depends most on the training dataset it "
+                           "was built on. For my Lufthansa customer service chatbot, I gave it various sources "
+                           "on the status levels of Lufthansa's frequent flyer program, which enabled it to be "
+                           "an expert in the topic. I also learned the importance of giving the chatbot clear, "
+                           "predefined instructions on its role. This was done to improve the security of the "
+                           "chatbot, but also to make sure it stays accurate, doesn't make up any information, "
+                           "and keeps a polite and professional tone that represents the Lufthansa brand in a "
+                           "positive light. I tested the chatbot to make sure it does as instructed and works "
+                           "within its predefined limits.",
         "business_impact": "",
         "image": "img/projects/chatbot/lu-home.png",
         "github_url": "",
