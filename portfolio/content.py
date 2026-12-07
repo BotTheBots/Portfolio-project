@@ -314,9 +314,12 @@ PROJECTS = [
         "lessons_learned": "[TODO: e.g. how to split a large Django project into apps, write tests, "
                            "and secure a site before putting it on the public internet.]",
         "business_impact": "",
-        "image": "",
+        "image": "img/projects/rally/rally-board.jpg",
         "github_url": "https://github.com/BotTheBots/pickleball-league",
-        "demo_url": "",   # [TODO: https://your-app.onrender.com]
+        "demo_url": "https://pickleball-league-8joj.onrender.com/",
+        "demo_note": "Organizer login: demo / pickleball\n"
+                     "Player login: demo_player / pickleball\n"
+                     "Hosted on Render's free plan, so the first load can take up to a minute while it wakes up.",
         "video_embed_url": "",
         "live_embed_url": "",
         "documents": [
@@ -325,7 +328,20 @@ PROJECTS = [
             ["User guide (PDF)", "docs/rally/Rally_User_Guide.pdf",
              "14-page guide for organizers, players and spectators"],
         ],
-        "gallery": [],
+        "gallery": [
+            ("img/projects/rally/rally-manage.jpg",
+             "Organizer's Manage page: divisions with join codes, sign-ups, schedule and spectator QR code"),
+            ("img/projects/rally/rally-plan.jpg",
+             "Schedule preview: games, finish time per night and warnings before anything is saved"),
+            ("img/projects/rally/rally-standings.jpg",
+             "Live standings, ranked by wins and then points"),
+            ("img/projects/rally/rally-bracket.jpg",
+             "Tournament bracket seeded from the round-robin standings"),
+            ("img/projects/rally/rally-stats.jpg",
+             "A player's career stats, medals and progress charts"),
+            ("img/projects/rally/rally-mobile.jpg",
+             "Mobile-first: a player's home page on a phone"),
+        ],
     },
 ]
 

@@ -50,6 +50,8 @@ class Project(models.Model):
                                       help_text="Embed URL, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID")
     live_embed_url = models.URLField(blank=True,
                                      help_text="An iframe-able live demo, e.g. the Chatbase chatbot URL")
+    demo_note = models.TextField(blank=True,
+                                 help_text="Shown under the links, e.g. demo logins. One line per item.")
     documents = models.JSONField(default=list, blank=True,
                                  help_text='Downloadable files in static/: [["Title", "docs/file.pdf", "Short note"], ...]')
 

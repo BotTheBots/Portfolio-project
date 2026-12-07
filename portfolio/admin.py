@@ -23,7 +23,7 @@ class ProjectAdmin(admin.ModelAdmin):
         ("Basics", {"fields": ("title", "slug", "summary", "category", "icon", "order", "featured", "published")}),
         ("The story", {"fields": ("business_problem", "description", "tools_used", "key_features", "role",
                                   "challenges", "solution", "lessons_learned", "business_impact")}),
-        ("Visuals & links", {"fields": ("image", "image_upload", "github_url", "demo_url",
+        ("Visuals & links", {"fields": ("image", "image_upload", "github_url", "demo_url", "demo_note",
                                         "video_embed_url", "live_embed_url", "documents")}),
     )
 

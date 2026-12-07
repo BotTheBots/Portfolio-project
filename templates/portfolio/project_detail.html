@@ -108,7 +108,7 @@
         <div class="section-block">
           <h2><span class="num"><i class="bi bi-image"></i></span>Screenshots</h2>
           {% if img %}
-          <div class="visual-frame mb-3"><img src="{{ img }}" alt="Screenshot of {{ project.title }}"></div>
+          <div class="visual-frame mb-3"><a href="{{ img }}" target="_blank" rel="noopener"><img src="{{ img }}" alt="Screenshot of {{ project.title }}"></a></div>
           {% elif not project.gallery.all %}
           <div class="visual-empty thumb-placeholder cat-{{ project.category }}"><div><i class="bi {{ project.icon }}"></i><small>[Screenshot coming soon]</small></div></div>
           {% endif %}
@@ -140,6 +140,12 @@
               {% if project.github_url %}<a class="btn btn-outline-ink" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> GitHub repository</a>{% endif %}
               {% if not project.demo_url and not project.github_url and not project.documents %}<p class="text-soft small mb-0">Demo shown on this page.</p>{% endif %}
             </div>
+            {% if project.demo_note %}
+            <div class="demo-note mt-3">
+              <div class="fw-semibold mb-1"><i class="bi bi-key"></i> Try it yourself</div>
+              {% for line in project.demo_note.splitlines %}<div class="small">{{ line }}</div>{% endfor %}
+            </div>
+            {% endif %}
           </div>
           {% if project.documents %}
           <div class="side-card">
