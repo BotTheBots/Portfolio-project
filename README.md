@@ -48,8 +48,7 @@ read contact-form messages at `/inbox/` (staff only).
 
 1. Push to GitHub.
 2. Render dashboard → **New → Blueprint** → pick this repo → **Apply**.
-3. In the service's **Environment** tab set `PORTFOLIO_ADMIN_USERNAME` and `PORTFOLIO_ADMIN_PASSWORD`
-   if you want to log in on the live site.
+3. Log in on the live site with the superuser from your committed `db.sqlite3`.
 
 `build.sh` installs packages, collects static files, builds the database and runs `load_portfolio`.
 

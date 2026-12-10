@@ -1,7 +1,7 @@
 # Render Blueprint: in the Render dashboard choose New → Blueprint and pick this repository.
 services:
   - type: web
-    name: boti-portfolio
+    name: botond-vasvary-portfolio
     runtime: python
     plan: free
     buildCommand: ./build.sh
@@ -15,8 +15,4 @@ services:
         value: "1"                 # force HTTPS, secure cookies, HSTS
       - key: DJANGO_DEBUG
         value: "0"
-      # Admin login on the live site: set these two in the Render dashboard (never commit them).
-      - key: PORTFOLIO_ADMIN_USERNAME
-        sync: false
-      - key: PORTFOLIO_ADMIN_PASSWORD
-        sync: false
+      # Your superuser comes from db.sqlite3 in the repo, so no admin settings are needed here.
