@@ -26,15 +26,26 @@
 
 {# Live demo / video, front and centre when available #}
 {% if posters %}
-<section class="pt-5" id="posters">
+<section class="poster-showcase" id="posters" aria-label="Movie posters">
   <div class="container">
-    <div class="row g-3 gallery justify-content-center">
-      {% for shot in posters %}
-      <figure class="col-6 col-md-3 portrait mb-0">
-        <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}"></a>
-        {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
-      </figure>
-      {% endfor %}
+    <div class="poster-carousel" data-interval="5000">
+      <div class="poster-stage">
+        {% for shot in posters %}
+        <figure class="poster-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.counter0 }}" {% if not forloop.first %}aria-hidden="true"{% endif %}>
+          <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}"></a>
+        </figure>
+        {% endfor %}
+        {% if posters|length > 1 %}
+        <button type="button" class="poster-nav prev" aria-label="Previous poster"><i class="bi bi-chevron-left"></i></button>
+        <button type="button" class="poster-nav next" aria-label="Next poster"><i class="bi bi-chevron-right"></i></button>
+        {% endif %}
+      </div>
+      <div class="poster-caption" aria-live="polite">{{ posters.0.caption }}</div>
+      {% if posters|length > 1 %}
+      <div class="poster-dots">
+        {% for shot in posters %}<button type="button" class="poster-dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.counter0 }}" data-caption="{{ shot.caption }}" aria-label="Show {{ shot.caption|default:'poster' }}"></button>{% endfor %}
+      </div>
+      {% endif %}
     </div>
   </div>
 </section>
@@ -52,11 +63,17 @@
         </div>
         {% endif %}
         {% if project.video_file %}
-        <div class="embed-frame video-frame {% if project.live_embed_url %}mt-4{% endif %}">
-          <video controls preload="metadata" playsinline {% if project.video_poster %}poster="{% static project.video_poster %}"{% endif %}>
-            <source src="{% static project.video_file %}" type="video/mp4">
-            Your browser can't play this video. <a href="{% static project.video_file %}">Download it</a>.
-          </video>
+        <div class="video-wrap {% if project.live_embed_url %}mt-4{% endif %}">
+          <div class="embed-frame video-frame">
+            <video id="project-video" controls preload="metadata" playsinline {% if project.video_poster %}poster="{% static project.video_poster %}"{% endif %}>
+              <source src="{% static project.video_file %}" type="video/mp4">
+              Your browser can't play this video. <a href="{% static project.video_file %}">Download it</a>.
+            </video>
+          </div>
+          <div class="video-actions">
+            <button type="button" class="btn btn-sm btn-outline-ink" id="video-fullscreen"><i class="bi bi-arrows-fullscreen"></i> Full screen</button>
+            <a class="btn btn-sm btn-outline-ink" href="{% static project.video_file %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open video in a new tab</a>
+          </div>
         </div>
         {% endif %}
         {% if project.video_embed_url %}
@@ -229,4 +246,8 @@
   </div>
 </section>
 {% endwith %}
+{% endblock %}
+
+{% block scripts %}
+{% if posters or project.video_file %}<script src="{% static 'js/project.js' %}"></script>{% endif %}
 {% endblock %}

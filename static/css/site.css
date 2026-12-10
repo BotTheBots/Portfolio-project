@@ -168,7 +168,28 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink
 .visual-empty small { display: block; font-size: .9rem; opacity: .85; margin-top: .4rem; }
 .gallery img { border-radius: 10px; border: 1px solid var(--line); width: 100%; aspect-ratio: 16/10; object-fit: contain; background: #fafafa; }
 .gallery .portrait img { aspect-ratio: 2/3; object-fit: cover; background: #0b0f18; }
-.video-frame video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; }
+/* Video: never taller than the screen, so the whole frame is always visible */
+.video-wrap { margin: 0 auto; max-width: min(100%, calc((100vh - 190px) * 16 / 9)); }
+.video-frame video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; object-fit: contain; }
+.video-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-top: .75rem; }
+
+/* Poster slideshow (movie project) */
+.poster-showcase { background: var(--navy); padding: 0 0 2.5rem; }
+.poster-carousel { max-width: 600px; margin: 0 auto; }
+.poster-stage { position: relative; aspect-ratio: 2 / 3; max-height: calc(100vh - 170px); margin: 0 auto; }
+@supports (aspect-ratio: 2 / 3) { .poster-stage { width: min(100%, calc((100vh - 170px) * 2 / 3)); } }
+.poster-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.poster-slide.is-active { opacity: 1; pointer-events: auto; }
+.poster-slide img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
+.poster-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(11,31,58,.65); color: #fff; font-size: 1.2rem; display: grid; place-items: center; z-index: 2; transition: background .2s; }
+.poster-nav:hover { background: var(--accent); }
+.poster-nav.prev { left: -58px; } .poster-nav.next { right: -58px; }
+@media (max-width: 700px) { .poster-nav.prev { left: 8px; } .poster-nav.next { right: 8px; } }
+.poster-caption { text-align: center; color: #cbd5e1; font-weight: 600; margin-top: 1rem; min-height: 1.5em; }
+.poster-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .6rem; }
+.poster-dot { width: 10px; height: 10px; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); padding: 0; transition: background .2s, transform .2s; }
+.poster-dot.is-active { background: #fff; transform: scale(1.25); }
+@media (prefers-reduced-motion: reduce) { .poster-slide { transition: none; } }
 .prompt-example { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem 1.3rem; margin-top: 1rem; background: #fff; }
 .prompt-example-title { font-weight: 700; margin-bottom: .75rem; }
 .prompt-steps { display: grid; gap: .65rem; }

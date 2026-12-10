@@ -46,6 +46,9 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
+    # WhiteNoise serves static files during development too (instead of Django's dev server),
+    # so videos stream properly: seeking and range requests work locally just like on Render.
+    'whitenoise.runserver_nostatic',
     'django.contrib.staticfiles',
     'portfolio',
 ]
