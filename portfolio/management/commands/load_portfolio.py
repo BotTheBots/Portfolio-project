@@ -27,8 +27,11 @@ class Command(BaseCommand):
             slug = data.pop("slug")
             project, created = Project.objects.update_or_create(slug=slug, defaults=data)
             project.gallery.all().delete()
-            for i, (path, caption) in enumerate(gallery):
-                ProjectImage.objects.create(project=project, image=path, caption=caption, order=i)
+            for i, item in enumerate(gallery):
+                path, caption = item[0], item[1]
+                portrait = len(item) > 2 and item[2] == "portrait"
+                ProjectImage.objects.create(project=project, image=path, caption=caption,
+                                            portrait=portrait, order=i)
             slugs.append(slug)
             self.stdout.write(f"{'Created' if created else 'Updated'} project: {project.title}")
         # Projects removed from content.py are unpublished (not deleted).

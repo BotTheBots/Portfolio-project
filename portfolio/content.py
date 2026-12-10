@@ -218,30 +218,99 @@ PROJECTS = [
     },
     {
         "slug": "ai-movie-trailer",
-        "title": "AI-Generated Movie Trailer",
+        "title": "The Last Revelation: AI-Generated Movie Trailer",
         "icon": "bi-film",
         "category": "media",
         "order": 4,
-        "summary": "A complete movie trailer produced with a chain of generative AI tools, from script "
-                   "to final cut.",
-        "business_problem": "Video production is one of the most expensive parts of marketing. This "
-                            "project tests how far generative AI can cut the cost and time of making a "
-                            "short promotional video. [TODO: adjust if your angle was different.]",
-        "description": "[TODO: the pipeline: which AI wrote the script, made images, generated video "
-                       "clips, voice and music, and what you used to edit it together.]",
-        "tools_used": "Google AI Studio, [TODO: other AI tools], [TODO: video editor]",
-        "key_features": "[TODO: feature]\n[TODO: feature]\n[TODO: feature]",
-        "role": "[TODO]",
-        "challenges": "[TODO: e.g. keeping characters consistent between AI-generated shots]",
-        "solution": "[TODO]",
-        "lessons_learned": "[TODO]",
+        "summary": "A 30-second horror/sci-fi movie trailer and poster campaign made entirely with "
+                   "generative AI, starring our team as the characters, pitched to the class as a "
+                   "$100 million movie.",
+        "business_problem": "Our team acted as a movie studio seeking $100 million in financing for an "
+                            "original film. With no cameras, actors or budget, we had to use AI-generated "
+                            "posters and a trailer to convince the class to invest. The real test was "
+                            "whether AI could produce marketing material that looks like one consistent "
+                            "movie, with our own faces still recognizable in every scene.",
+        "description": "The Last Revelation is a horror/sci-fi film set in a future Waco that has become an "
+                       "AI data-center city, with Baylor turned into the world's #1 AI school. A secretly evil "
+                       "AI professor (me) creates the promised \"Smart Hub\", an AI called David, built "
+                       "under the Koresh Protocol, to control everything in society. His former protégé, a "
+                       "researcher played by Seth, uncovers the truth, while Brandon becomes the AI's "
+                       "victim. The look is tech-noir and cyberpunk, aimed at horror fans and AI skeptics.\n\n"
+                       "We used our own photos as reference images to turn ourselves into the characters. "
+                       "ChatGPT and Gemini generated the posters and scene images, Adobe Firefly and invideo "
+                       "turned the scenes into video clips, invideo's AI agent helped develop the script, "
+                       "and we edited everything together in CapCut.",
+        "tools_used": "ChatGPT, Gemini, Adobe Firefly, invideo AI, CapCut, Prompt engineering",
+        "key_features": "Our team cast as the characters, created from our own photos as reference images\n"
+                        "A three-poster campaign (hero, world and mystery posters) plus a bonus poster\n"
+                        "A 30-second trailer with dialogue, sound effects and music\n"
+                        "One consistent tech-noir look across every poster and scene\n"
+                        "Built like a real trailer: hook, world, conflict, big moment, then the title",
+        "role": "[TODO: what you personally did, e.g. which posters or scenes you generated, the script, "
+                "editing in CapCut. In the movie I played the AI professor.]",
+        "challenges": "Keeping our faces and characters consistent. The AI often changed how we looked "
+                      "from one image to the next, added hallucinations we never asked for, and the "
+                      "video tools we had could only generate about 5 seconds at a time.",
+        "solution": "We treated every shot as its own carefully prompted 5-second clip and stitched "
+                    "them together in CapCut. For consistency, we fed the AI our reference photos and "
+                    "earlier character images in every prompt and told it explicitly to keep each face "
+                    "consistent with the reference design. We regenerated anything with hallucinations "
+                    "instead of accepting the first result. The two examples below show this step by step.",
+        "lessons_learned": "[TODO: in your own words, e.g. what you learned about writing specific "
+                           "prompts, curating AI output, and the limits of today's video AI.]",
         "business_impact": "",
-        "image": "",
+        "image": "img/projects/movie/poster-wall.jpg",
         "github_url": "",
         "demo_url": "",
-        "video_embed_url": "",   # [TODO: https://www.youtube-nocookie.com/embed/VIDEO_ID]
+        "video_embed_url": "",
+        "video_file": "media/trailer/Last_Revelation_Trailer.mp4",
+        "video_poster": "img/projects/movie/trailer-poster.jpg",
         "live_embed_url": "",
-        "gallery": [],
+        "prompt_examples": [
+            {
+                "title": "The hallway chase scene",
+                "original": "Craft me a similar image, but with Seth walking forward in the hallway, as the "
+                            "robot walks across the hallways, not seeing him. Then make a second image where "
+                            "the robot has turned his head towards Seth, revealing the robot's glowing eyes.",
+                "problem": "Seth was standing out in the open, so the shot had no suspense, and it didn't "
+                           "feel like he was hiding from something that hunts him.",
+                "revised": "We gave the AI a reference image of the composition we wanted, with Seth hiding "
+                           "behind a corner and peeking out while the robot shifts its head. The revised prompt "
+                           "spelled out the framing, the robot's slow head-turn, red-and-black lighting, a slow "
+                           "creeping camera from behind Seth, the sound design, and \"keep Seth's face "
+                           "consistent with the reference character design\". The result came out vertical, so "
+                           "we asked for it to be remade as a wide shot to match the trailer's 16:9 format.",
+                "outcome": "A tense, wide shot with Seth's face still recognizable, used in the trailer.",
+                "images": [
+                    ["img/projects/movie/prompt1-before.jpg", "First result: Seth in the open, no suspense"],
+                    ["img/projects/movie/prompt1-revised-prompt.jpg", "The revised, much more specific prompt"],
+                    ["img/projects/movie/prompt1-after.jpg", "Final wide shot used in the trailer"],
+                ],
+            },
+            {
+                "title": "The trailer script",
+                "original": "We developed the 30-second script with invideo's AI agent, revising draft after "
+                            "draft (versions 5.2 to 5.6).",
+                "problem": "The dialogue felt short and stilted, the horror imagery was lacking, and "
+                           "Brandon's death, where he simply disappeared, had no impact.",
+                "revised": "We asked for dialogue playing in the background while horrific imagery stays on "
+                           "screen at all times, and said cutting a scene was fine if it improved the imagery. "
+                           "Then we asked for Brandon's death to be an intentional elevator collapse, and for "
+                           "a clearer, more natural line in the student scene.",
+                "outcome": "The AI rebuilt the dialogue as overlapping \"sound bridges\" over constant imagery "
+                           "and added the elevator collapse, which became one of the trailer's big moments.",
+                "images": [
+                    ["img/projects/movie/prompt2-script-feedback.jpg", "Our feedback on draft 5.4 and the AI's response"],
+                    ["img/projects/movie/prompt2-elevator-revision.jpg", "Making Brandon's death more intense"],
+                ],
+            },
+        ],
+        "gallery": [
+            ("img/projects/movie/poster-hero.jpg", "Poster 1: the hero poster", "portrait"),
+            ("img/projects/movie/poster-world.jpg", "Poster 2: the world poster", "portrait"),
+            ("img/projects/movie/poster-mystery.jpg", "Poster 3: the mystery poster", "portrait"),
+            ("img/projects/movie/poster-bonus.jpg", "Bonus poster", "portrait"),
+        ],
     },
     {
         "slug": "machine-learning-model",
@@ -352,7 +421,8 @@ SKILLS = [
     ("AI guardrails & knowledge-base design", "ai", ["chatbase-chatbot"], ""),
     ("n8n workflow automation", "ai", ["n8n-handyman-scheduler"], ""),
     ("LangChain", "ai", ["langchain-agent"], ""),
-    ("Generative media (Google AI Studio)", "ai", ["ai-movie-trailer"], ""),
+    ("AI image & video generation", "ai", ["ai-movie-trailer"], ""),
+    ("Video editing (CapCut)", "ai", ["ai-movie-trailer"], ""),
     ("AI-assisted development (Claude Code)", "ai", ["rally-pickleball-league"], ""),
     ("Python", "programming", ["langchain-agent", "machine-learning-model", "rally-pickleball-league"], ""),
     ("scikit-learn", "programming", ["machine-learning-model"], ""),

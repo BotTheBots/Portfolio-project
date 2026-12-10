@@ -24,7 +24,7 @@ class ProjectAdmin(admin.ModelAdmin):
         ("The story", {"fields": ("business_problem", "description", "tools_used", "key_features", "role",
                                   "challenges", "solution", "lessons_learned", "business_impact")}),
         ("Visuals & links", {"fields": ("image", "image_upload", "github_url", "demo_url", "demo_note",
-                                        "video_embed_url", "live_embed_url", "documents")}),
+                                        "video_embed_url", "live_embed_url", "video_file", "video_poster", "documents", "prompt_examples")}),
     )
 
 

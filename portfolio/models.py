@@ -50,6 +50,12 @@ class Project(models.Model):
                                       help_text="Embed URL, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID")
     live_embed_url = models.URLField(blank=True,
                                      help_text="An iframe-able live demo, e.g. the Chatbase chatbot URL")
+    video_file = models.CharField(max_length=200, blank=True,
+                                  help_text="Self-hosted video inside static/, e.g. media/trailer/file.mp4")
+    video_poster = models.CharField(max_length=200, blank=True,
+                                    help_text="Cover image shown before the video plays (inside static/)")
+    prompt_examples = models.JSONField(default=list, blank=True,
+                                       help_text="Prompt-evolution examples (see portfolio/content.py)")
     demo_note = models.TextField(blank=True,
                                  help_text="Shown under the links, e.g. demo logins. One line per item.")
     documents = models.JSONField(default=list, blank=True,
@@ -83,6 +89,7 @@ class ProjectImage(models.Model):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="gallery")
     image = models.CharField(max_length=200, help_text="Path inside static/")
     caption = models.CharField(max_length=200, blank=True)
+    portrait = models.BooleanField(default=False, help_text="Tall image, e.g. a poster")
     order = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

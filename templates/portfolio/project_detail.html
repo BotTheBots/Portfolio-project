@@ -15,7 +15,7 @@
     <p class="summary mb-4 {% if project.summary|todo %}todo text-dark{% endif %}">{{ project.summary }}</p>
     <div class="d-flex flex-wrap gap-2">
       {% if project.live_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> Try it live</a>{% endif %}
-      {% if project.video_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the video</a>{% endif %}
+      {% if project.video_embed_url or project.video_file %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the video</a>{% endif %}
       {% if project.demo_url %}<a class="btn btn-light" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open demo</a>{% endif %}
       {% if project.github_url %}<a class="btn btn-outline-light" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>{% endif %}
       {% for title, path, note in project.documents %}<a class="btn btn-outline-light" href="{% static path %}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> {{ title }}</a>{% endfor %}
@@ -25,7 +25,7 @@
 </header>
 
 {# Live demo / video, front and centre when available #}
-{% if project.live_embed_url or project.video_embed_url %}
+{% if project.live_embed_url or project.video_embed_url or project.video_file %}
 <section class="pt-5" id="live-demo">
   <div class="container">
     <div class="row justify-content-center">
@@ -36,8 +36,16 @@
           <iframe class="ratio-chat" src="{{ project.live_embed_url }}" title="Live demo of {{ project.title }}" loading="lazy"></iframe>
         </div>
         {% endif %}
+        {% if project.video_file %}
+        <div class="embed-frame video-frame {% if project.live_embed_url %}mt-4{% endif %}">
+          <video controls preload="metadata" playsinline {% if project.video_poster %}poster="{% static project.video_poster %}"{% endif %}>
+            <source src="{% static project.video_file %}" type="video/mp4">
+            Your browser can't play this video. <a href="{% static project.video_file %}">Download it</a>.
+          </video>
+        </div>
+        {% endif %}
         {% if project.video_embed_url %}
-        <div class="embed-frame {% if project.live_embed_url %}mt-4{% endif %}">
+        <div class="embed-frame {% if project.live_embed_url or project.video_file %}mt-4{% endif %}">
           <div class="ratio ratio-16x9">
             <iframe src="{{ project.video_embed_url }}" title="Video: {{ project.title }}" loading="lazy"
                     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
@@ -104,18 +112,46 @@
           {% endif %}
         </div>
 
+        {% if project.prompt_examples %}
+        <div class="section-block">
+          <h2><span class="num"><i class="bi bi-magic"></i></span>Prompt evolution</h2>
+          <p class="text-soft">How we worked with the AI to fix results that weren't right the first time. Click any image to see it full size.</p>
+          {% for ex in project.prompt_examples %}
+          <div class="prompt-example">
+            <div class="prompt-example-title">Example {{ forloop.counter }}: {{ ex.title }}</div>
+            <div class="prompt-steps">
+              <div class="prompt-step"><span class="tag">Original prompt</span><p class="prompt-quote">{{ ex.original }}</p></div>
+              <div class="prompt-step"><span class="tag tag-bad">What was wrong</span><p>{{ ex.problem }}</p></div>
+              <div class="prompt-step"><span class="tag">What we changed</span><p>{{ ex.revised }}</p></div>
+              <div class="prompt-step"><span class="tag tag-good">Result</span><p>{{ ex.outcome }}</p></div>
+            </div>
+            {% if ex.images %}
+            <div class="row g-3 gallery mt-1">
+              {% for path, caption in ex.images %}
+              <figure class="col-md-6 mb-0">
+                <a href="{% static path %}" target="_blank" rel="noopener"><img src="{% static path %}" alt="{{ caption }}" loading="lazy"></a>
+                <figcaption>{{ caption }}</figcaption>
+              </figure>
+              {% endfor %}
+            </div>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
         {# 9. Screenshot / visual #}
         <div class="section-block">
-          <h2><span class="num"><i class="bi bi-image"></i></span>Screenshots</h2>
-          {% if img %}
+          <h2><span class="num"><i class="bi bi-image"></i></span>Screenshots &amp; visuals</h2>
+          {% if img and not project.video_file %}
           <div class="visual-frame mb-3"><a href="{{ img }}" target="_blank" rel="noopener"><img src="{{ img }}" alt="Screenshot of {{ project.title }}"></a></div>
-          {% elif not project.gallery.all %}
+          {% elif not img and not project.gallery.all %}
           <div class="visual-empty thumb-placeholder cat-{{ project.category }}"><div><i class="bi {{ project.icon }}"></i><small>[Screenshot coming soon]</small></div></div>
           {% endif %}
           {% if project.gallery.all %}
           <div class="row g-3 gallery">
             {% for shot in project.gallery.all %}
-            <figure class="col-sm-6 mb-0">
+            <figure class="{% if shot.portrait %}col-6 col-md-3 portrait{% else %}col-sm-6{% endif %} mb-0">
               <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}" loading="lazy"></a>
               {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
             </figure>
