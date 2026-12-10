@@ -25,31 +25,6 @@
 </header>
 
 {# Live demo / video, front and centre when available #}
-{% if posters %}
-<section class="poster-showcase" id="posters" aria-label="Movie posters">
-  <div class="container">
-    <div class="poster-carousel" data-interval="5000">
-      <div class="poster-stage">
-        {% for shot in posters %}
-        <figure class="poster-slide{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.counter0 }}" {% if not forloop.first %}aria-hidden="true"{% endif %}>
-          <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}"></a>
-        </figure>
-        {% endfor %}
-        {% if posters|length > 1 %}
-        <button type="button" class="poster-nav prev" aria-label="Previous poster"><i class="bi bi-chevron-left"></i></button>
-        <button type="button" class="poster-nav next" aria-label="Next poster"><i class="bi bi-chevron-right"></i></button>
-        {% endif %}
-      </div>
-      <div class="poster-caption" aria-live="polite">{{ posters.0.caption }}</div>
-      {% if posters|length > 1 %}
-      <div class="poster-dots">
-        {% for shot in posters %}<button type="button" class="poster-dot{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.counter0 }}" data-caption="{{ shot.caption }}" aria-label="Show {{ shot.caption|default:'poster' }}"></button>{% endfor %}
-      </div>
-      {% endif %}
-    </div>
-  </div>
-</section>
-{% endif %}
 
 {% if project.live_embed_url or project.video_embed_url or project.video_file %}
 <section class="pt-5" id="live-demo">
@@ -180,7 +155,16 @@
           {% elif not img and not shots and not posters %}
           <div class="visual-empty thumb-placeholder cat-{{ project.category }}"><div><i class="bi {{ project.icon }}"></i><small>[Screenshot coming soon]</small></div></div>
           {% endif %}
-          {% if posters and not shots %}<p class="mb-0 text-soft">The posters are at the top of this page. Click any of them to see it full size.</p>{% endif %}
+          {% if posters %}
+          <div class="row g-3 gallery{% if shots %} mb-3{% endif %}">
+            {% for shot in posters %}
+            <figure class="col-6 col-md-3 portrait mb-0">
+              <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}" loading="lazy"></a>
+              {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+            </figure>
+            {% endfor %}
+          </div>
+          {% endif %}
           {% if shots %}
           <div class="row g-3 gallery">
             {% for shot in shots %}
@@ -249,5 +233,5 @@
 {% endblock %}
 
 {% block scripts %}
-{% if posters or project.video_file %}<script src="{% static 'js/project.js' %}"></script>{% endif %}
+{% if project.video_file %}<script src="{% static 'js/project.js' %}?v={{ asset_version }}"></script>{% endif %}
 {% endblock %}

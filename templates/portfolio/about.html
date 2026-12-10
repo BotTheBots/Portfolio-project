@@ -101,6 +101,6 @@
 {% if places %}
 <script src="{% static 'vendor/globe/d3.min.js' %}"></script>
 <script src="{% static 'vendor/globe/topojson-client.min.js' %}"></script>
-<script src="{% static 'js/globe.js' %}"></script>
+<script src="{% static 'js/globe.js' %}?v={{ asset_version }}"></script>
 {% endif %}
 {% endblock %}
