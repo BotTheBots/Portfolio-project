@@ -46,8 +46,11 @@ def project_detail(request, slug):
     index = [s for s, _ in ordered].index(project.slug)
     prev_project = ordered[index - 1] if index > 0 else None
     next_project = ordered[index + 1] if index < len(ordered) - 1 else None
+    gallery = list(project.gallery.all())
     return render(request, "portfolio/project_detail.html", {
         "project": project,
+        "posters": [g for g in gallery if g.portrait],
+        "shots": [g for g in gallery if not g.portrait],
         "prev_project": prev_project,
         "next_project": next_project,
     })

@@ -15,7 +15,7 @@
     <p class="summary mb-4 {% if project.summary|todo %}todo text-dark{% endif %}">{{ project.summary }}</p>
     <div class="d-flex flex-wrap gap-2">
       {% if project.live_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> Try it live</a>{% endif %}
-      {% if project.video_embed_url or project.video_file %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the video</a>{% endif %}
+      {% if project.video_embed_url or project.video_file %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the trailer</a>{% endif %}
       {% if project.demo_url %}<a class="btn btn-light" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open demo</a>{% endif %}
       {% if project.github_url %}<a class="btn btn-outline-light" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>{% endif %}
       {% for title, path, note in project.documents %}<a class="btn btn-outline-light" href="{% static path %}" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf"></i> {{ title }}</a>{% endfor %}
@@ -25,6 +25,21 @@
 </header>
 
 {# Live demo / video, front and centre when available #}
+{% if posters %}
+<section class="pt-5" id="posters">
+  <div class="container">
+    <div class="row g-3 gallery justify-content-center">
+      {% for shot in posters %}
+      <figure class="col-6 col-md-3 portrait mb-0">
+        <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}"></a>
+        {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 {% if project.live_embed_url or project.video_embed_url or project.video_file %}
 <section class="pt-5" id="live-demo">
   <div class="container">
@@ -145,13 +160,14 @@
           <h2><span class="num"><i class="bi bi-image"></i></span>Screenshots &amp; visuals</h2>
           {% if img and not project.video_file %}
           <div class="visual-frame mb-3"><a href="{{ img }}" target="_blank" rel="noopener"><img src="{{ img }}" alt="Screenshot of {{ project.title }}"></a></div>
-          {% elif not img and not project.gallery.all %}
+          {% elif not img and not shots and not posters %}
           <div class="visual-empty thumb-placeholder cat-{{ project.category }}"><div><i class="bi {{ project.icon }}"></i><small>[Screenshot coming soon]</small></div></div>
           {% endif %}
-          {% if project.gallery.all %}
+          {% if posters and not shots %}<p class="mb-0 text-soft">The posters are at the top of this page. Click any of them to see it full size.</p>{% endif %}
+          {% if shots %}
           <div class="row g-3 gallery">
-            {% for shot in project.gallery.all %}
-            <figure class="{% if shot.portrait %}col-6 col-md-3 portrait{% else %}col-sm-6{% endif %} mb-0">
+            {% for shot in shots %}
+            <figure class="col-sm-6 mb-0">
               <a href="{% static shot.image %}" target="_blank" rel="noopener"><img src="{% static shot.image %}" alt="{{ shot.caption|default:project.title }}" loading="lazy"></a>
               {% if shot.caption %}<figcaption>{{ shot.caption }}</figcaption>{% endif %}
             </figure>

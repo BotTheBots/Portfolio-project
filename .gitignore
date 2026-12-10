@@ -3,10 +3,9 @@ __pycache__/
 .venv/
 venv/
 env/
-db.sqlite3
 .env
-media/
-staticfiles/
+/media/
+/staticfiles/
 .vscode/
 .secret_key
 update_and_run.bat

@@ -53,7 +53,9 @@ read contact-form messages at `/inbox/` (staff only).
 
 `build.sh` installs packages, collects static files, builds the database and runs `load_portfolio`.
 
-**Note:** Render's free disk is temporary. The database is rebuilt from `content.py` on every
-deploy and restart, which is why all content lives in code. Edits made in the live admin, and
-contact-form messages, don't survive a restart, so make content changes in `content.py` and push.
+**Database:** `db.sqlite3` is committed to the repo, so Render starts from the same database as
+your PC, including your superuser account. Each deploy runs `migrate` and `load_portfolio`, which
+refreshes the content from `content.py` but leaves user accounts alone. Render's free disk is
+temporary, so changes made on the live site (admin edits, contact-form messages) are lost when it
+restarts. Make lasting changes locally, then commit and push.
 The free plan also sleeps after 15 minutes idle, so **open the site a minute before your interview**.
