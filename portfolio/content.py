@@ -213,7 +213,7 @@ PROJECTS = [
                        "before, and adds each new internship as a row in a Google Sheet, matching whatever "
                        "column headers the sheet already has. The AI only interprets the request; every "
                        "internship comes straight from Adzuna, so the agent can't invent a job posting.",
-        "tools_used": "Python, LangChain, OpenAI GPT-4o-mini, Pydantic, Adzuna API, Google Sheets API (gspread), VS Code",
+        "tools_used": "Python, LangChain, OpenAI GPT-4o-mini, Pydantic, Adzuna API, Google Sheets API (gspread), Claude, VS Code",
         "key_features": "Understands plain-English requests and follow-ups like \"show me more\" or \"same but in Texas\"\n"
                         "Real postings only: the AI fills in a search form and never writes job listings itself\n"
                         "Strict filters: the title must say intern or internship and match your field; the industry must match too\n"
@@ -221,8 +221,12 @@ PROJECTS = [
                         "Remembers every internship already shown, including re-posted duplicates, so you never see one twice\n"
                         "Searches several fields at once (e.g. Finance or MIS) and gives each a fair share of the results\n"
                         "Writes results straight into a Google Sheet, matched to the sheet's own column headers",
-        "role": "[TODO: what you did, e.g. \"I built the agent myself in Python in VS Code\" (and if you used "
-                "Claude Code or ChatGPT to help, say how).]",
+        "role": "I set up the foundation of the agent myself in VS Code, then gathered and configured the "
+                "API credentials it needs from three providers: an OpenAI key for the AI model, Google "
+                "Cloud credentials for the Google Sheets API, and an Adzuna key for the job listings. Once "
+                "the basic agent was working, I used Claude to improve the search process: making the "
+                "results match exactly what I ask for (the right field, industry, location and salary) "
+                "and adding a memory so the agent never shows me an internship it has already found.",
         "challenges": "Making the results trustworthy. A plain keyword search returned jobs that weren't "
                       "internships, jobs in the wrong field (searching \"engineering\" also matched mechanical "
                       "roles), the same posting more than once, and salaries that Adzuna had only estimated.",
@@ -232,9 +236,14 @@ PROJECTS = [
                     "mention the requested industry, and only employer-posted salaries count. The agent "
                     "searches both \"intern\" and \"internship\" (Adzuna treats them differently) and "
                     "remembers each job by its ID and by title plus company, so re-posts are caught too.",
-        "lessons_learned": "[TODO: in your own words, e.g. how LangChain's structured output keeps an AI "
-                           "reliable, working with real APIs and keys safely, and why an AI should only do "
-                           "the part of the job it's good at.]",
+        "lessons_learned": "I learned how API keys work, how to set them up, and why they must stay secret: "
+                           "anyone who gets a key can use the service and run up charges on my account, so "
+                           "mine are stored in a private file that never gets uploaded to GitHub. I also "
+                           "learned how to connect several services (OpenAI, Adzuna and Google Sheets) into "
+                           "one working tool. Most importantly, I learned to limit what the AI is responsible "
+                           "for. It only translates my request into a structured search, while the actual job "
+                           "data comes straight from Adzuna. That keeps it from inventing internships, and "
+                           "showed me that an AI tool is most reliable when it has a narrow, well-defined job.",
         "business_impact": "",
         "image": "img/projects/langchain/agent-run.png",
         "github_url": "https://github.com/BotTheBots/langchain_internship_search_tool",
