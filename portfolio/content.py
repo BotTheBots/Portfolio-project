@@ -236,7 +236,7 @@ PROJECTS = [
                            "reliable, working with real APIs and keys safely, and why an AI should only do "
                            "the part of the job it's good at.]",
         "business_impact": "",
-        "image": "",
+        "image": "img/projects/langchain/agent-run.png",
         "github_url": "https://github.com/BotTheBots/langchain_internship_search_tool",
         "demo_url": "https://docs.google.com/spreadsheets/d/1rHt9B7897EgWRxjN4vgkk3I3BPqNje12jPKWjcyKbfw/edit?usp=sharing",
         "demo_note": "The live Google Sheet above shows the real internships the agent found and logged.\n"
