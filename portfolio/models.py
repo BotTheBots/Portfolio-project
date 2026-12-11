@@ -50,6 +50,10 @@ class Project(models.Model):
                                       help_text="Embed URL, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID")
     live_embed_url = models.URLField(blank=True,
                                      help_text="An iframe-able live demo, e.g. the Chatbase chatbot URL")
+    live_embed_label = models.CharField(max_length=120, blank=True,
+                                        help_text='Text above the embed, e.g. "Live demo: ask it anything"')
+    live_embed_button = models.CharField(max_length=40, blank=True,
+                                         help_text='Hero button text, e.g. "Try it live"')
     video_file = models.CharField(max_length=200, blank=True,
                                   help_text="Self-hosted video inside static/, e.g. media/trailer/file.mp4")
     video_poster = models.CharField(max_length=200, blank=True,

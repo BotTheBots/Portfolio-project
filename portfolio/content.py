@@ -238,9 +238,13 @@ PROJECTS = [
         "business_impact": "",
         "image": "",
         "github_url": "https://github.com/BotTheBots/langchain_internship_search_tool",
-        "demo_url": "",
+        "demo_url": "https://docs.google.com/spreadsheets/d/1rHt9B7897EgWRxjN4vgkk3I3BPqNje12jPKWjcyKbfw/edit?usp=sharing",
+        "demo_note": "The live Google Sheet above shows the real internships the agent found and logged.\n"
+                     "View-only: visitors can look but can't change anything.",
         "video_embed_url": "",
-        "live_embed_url": "",
+        "live_embed_url": "https://docs.google.com/spreadsheets/d/1rHt9B7897EgWRxjN4vgkk3I3BPqNje12jPKWjcyKbfw/preview",
+        "live_embed_label": "Live results: the Google Sheet the agent fills in",
+        "live_embed_button": "See the results",
         "gallery": [],
     },
     {

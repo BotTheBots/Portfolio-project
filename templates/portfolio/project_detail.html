@@ -14,7 +14,7 @@
     <h1 class="mb-3">{{ project.title }}</h1>
     <p class="summary mb-4 {% if project.summary|todo %}todo text-dark{% endif %}">{{ project.summary }}</p>
     <div class="d-flex flex-wrap gap-2">
-      {% if project.live_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> Try it live</a>{% endif %}
+      {% if project.live_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> {{ project.live_embed_button|default:"Try it live" }}</a>{% endif %}
       {% if project.video_embed_url or project.video_file %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the trailer</a>{% endif %}
       {% if project.demo_url %}<a class="btn btn-light" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open demo</a>{% endif %}
       {% if project.github_url %}<a class="btn btn-outline-light" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github"></i> View code</a>{% endif %}
@@ -33,7 +33,7 @@
       <div class="col-lg-10">
         {% if project.live_embed_url %}
         <div class="embed-frame">
-          <div class="bar"><span class="live"></span> Live demo: ask it anything</div>
+          <div class="bar"><span class="live"></span> {{ project.live_embed_label|default:"Live demo: ask it anything" }}</div>
           <iframe class="ratio-chat" src="{{ project.live_embed_url }}" title="Live demo of {{ project.title }}"></iframe>
         </div>
         {% endif %}

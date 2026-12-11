@@ -147,6 +147,7 @@ SECURE_CSP = {
     "font-src": [CSP.SELF],
     "frame-src": [
         "https://www.chatbase.co",
+        "https://docs.google.com",
         "https://www.youtube-nocookie.com",
         "https://www.youtube.com",
         "https://player.vimeo.com",
