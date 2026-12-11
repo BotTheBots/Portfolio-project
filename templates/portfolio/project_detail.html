@@ -95,7 +95,8 @@
           <p class="{% if project.role|todo %}todo{% endif %}">{{ project.role|linebreaksbr }}</p>
         </div>
 
-        {# 7. Biggest challenge #}
+        {# 7. Biggest challenge (left out when a project has none) #}
+        {% if project.challenges %}
         <div class="section-block">
           <h2><span class="num"><i class="bi bi-lightning-charge"></i></span>Biggest challenge</h2>
           <p class="{% if project.challenges|todo %}todo{% endif %}">{{ project.challenges|linebreaksbr }}</p>
@@ -106,6 +107,7 @@
           </div>
           {% endif %}
         </div>
+        {% endif %}
 
         {# 8. What I learned #}
         <div class="section-block">

@@ -395,8 +395,7 @@ PROJECTS = [
                         "Charts: sample digit images, heatmaps and an expected-vs-predicted scatter plot",
         "role": "[TODO: what you did, e.g. \"I wrote these models myself in VS Code as part of our machine "
                 "learning unit, following the train-test-evaluate workflow.\"]",
-        "challenges": "[TODO: e.g. understanding how to read a confusion matrix, or why a model has to be "
-                      "tested on data it has never seen.]",
+        "challenges": "",
         "solution": "",
         "lessons_learned": "[TODO: in your own words.]",
         "business_impact": "",

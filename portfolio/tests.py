@@ -23,8 +23,12 @@ class PortfolioPagesTests(TestCase):
                 response = self.client.get(project.get_absolute_url())
                 self.assertEqual(response.status_code, 200)
                 for heading in ["The business problem", "Tools used", "Key features", "My role",
-                                "Biggest challenge", "What I learned", "Screenshots", "Links"]:
+                                "What I learned", "Screenshots", "Links"]:
                     self.assertContains(response, heading)
+                if project.challenges:
+                    self.assertContains(response, "Biggest challenge")
+                else:
+                    self.assertNotContains(response, "Biggest challenge")
 
     def test_category_filter(self):
         response = self.client.get(reverse("project_list"), {"category": "web"})
