@@ -195,22 +195,49 @@ PROJECTS = [
     },
     {
         "slug": "langchain-agent",
-        "title": "LangChain AI Agent",
+        "title": "AI Internship Search Agent (LangChain)",
         "icon": "bi-diagram-3",
         "category": "llm_agent",
         "order": 3,
-        "summary": "[TODO: one sentence: an AI agent built with LangChain that does what, for whom?]",
-        "business_problem": "[TODO]",
-        "description": "[TODO: what tools can the agent call, and how does it decide which to use?]",
-        "tools_used": "Python, LangChain, [TODO: which LLM / API? which tools?]",
-        "key_features": "[TODO: feature]\n[TODO: feature]\n[TODO: feature]",
-        "role": "[TODO]",
-        "challenges": "[TODO]",
-        "solution": "[TODO]",
-        "lessons_learned": "[TODO]",
+        "summary": "A chat agent that turns a plain-English request into a live job search, finds real "
+                   "internships through the Adzuna jobs API, and logs them in a Google Sheet automatically.",
+        "business_problem": "Searching for internships is slow and repetitive: running the same searches "
+                            "on job boards, filtering out listings that aren't really internships or aren't "
+                            "in your field, and copying the good ones into a spreadsheet to track them. "
+                            "This agent does that whole loop from one sentence, such as \"5 finance "
+                            "internships in aviation in Texas\", and only ever returns real postings.",
+        "description": "You type a request in plain English. GPT-4o-mini, through LangChain, reads it and fills "
+                       "in a structured search form (job field, industry, location, country, minimum salary, "
+                       "number of results) defined with Pydantic. The program then searches the Adzuna jobs "
+                       "API, runs every result through strict filters, skips anything it has shown you "
+                       "before, and adds each new internship as a row in a Google Sheet, matching whatever "
+                       "column headers the sheet already has. The AI only interprets the request; every "
+                       "internship comes straight from Adzuna, so the agent can't invent a job posting.",
+        "tools_used": "Python, LangChain, OpenAI GPT-4o-mini, Pydantic, Adzuna API, Google Sheets API (gspread), VS Code",
+        "key_features": "Understands plain-English requests and follow-ups like \"show me more\" or \"same but in Texas\"\n"
+                        "Real postings only: the AI fills in a search form and never writes job listings itself\n"
+                        "Strict filters: the title must say intern or internship and match your field; the industry must match too\n"
+                        "Uses only salaries the employer actually posted and ignores Adzuna's estimated salaries\n"
+                        "Remembers every internship already shown, including re-posted duplicates, so you never see one twice\n"
+                        "Searches several fields at once (e.g. Finance or MIS) and gives each a fair share of the results\n"
+                        "Writes results straight into a Google Sheet, matched to the sheet's own column headers",
+        "role": "[TODO: what you did, e.g. \"I built the agent myself in Python in VS Code\" (and if you used "
+                "Claude Code or ChatGPT to help, say how).]",
+        "challenges": "Making the results trustworthy. A plain keyword search returned jobs that weren't "
+                      "internships, jobs in the wrong field (searching \"engineering\" also matched mechanical "
+                      "roles), the same posting more than once, and salaries that Adzuna had only estimated.",
+        "solution": "I kept the AI's job narrow: it only translates the request into a structured search form, "
+                    "which stops it from making up listings. Then I layered filters on top of the API: the "
+                    "title must contain intern or internship plus a field-specific word, the posting must "
+                    "mention the requested industry, and only employer-posted salaries count. The agent "
+                    "searches both \"intern\" and \"internship\" (Adzuna treats them differently) and "
+                    "remembers each job by its ID and by title plus company, so re-posts are caught too.",
+        "lessons_learned": "[TODO: in your own words, e.g. how LangChain's structured output keeps an AI "
+                           "reliable, working with real APIs and keys safely, and why an AI should only do "
+                           "the part of the job it's good at.]",
         "business_impact": "",
         "image": "",
-        "github_url": "",
+        "github_url": "https://github.com/BotTheBots/langchain_internship_search_tool",
         "demo_url": "",
         "video_embed_url": "",
         "live_embed_url": "",
@@ -437,6 +464,7 @@ SKILLS = [
     ("AI guardrails & knowledge-base design", "ai", ["chatbase-chatbot"], ""),
     ("n8n workflow automation", "ai", ["n8n-handyman-scheduler"], ""),
     ("LangChain", "ai", ["langchain-agent"], ""),
+    ("APIs & integrations (Adzuna, Google Sheets, OpenAI)", "programming", ["langchain-agent"], ""),
     ("AI image & video generation", "ai", ["ai-movie-trailer"], ""),
     ("Video editing (CapCut)", "ai", ["ai-movie-trailer"], ""),
     ("AI-assisted development (Claude Code)", "ai", ["rally-pickleball-league"], ""),
