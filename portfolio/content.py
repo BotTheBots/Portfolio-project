@@ -362,27 +362,55 @@ PROJECTS = [
     },
     {
         "slug": "machine-learning-model",
-        "title": "Machine Learning Model",
+        "title": "Machine Learning with scikit-learn: Classification & Regression",
         "icon": "bi-graph-up-arrow",
         "category": "ml",
         "order": 5,
-        "summary": "[TODO: one sentence: a scikit-learn model that predicts what, from what data?]",
-        "business_problem": "[TODO]",
-        "description": "[TODO: dataset, features, which algorithms you compared, and the final model]",
-        "tools_used": "Python, scikit-learn, pandas, VS Code, [TODO: matplotlib? Jupyter?]",
-        "key_features": "[TODO: e.g. data cleaning pipeline]\n[TODO: e.g. compared N models]\n"
-                        "[TODO: e.g. accuracy / R² of X on test data]",
-        "role": "[TODO]",
-        "challenges": "[TODO]",
-        "solution": "[TODO]",
-        "lessons_learned": "[TODO]",
+        "summary": "Three machine learning models in Python: recognizing handwritten digits (97.8% accuracy), "
+                   "classifying iris flower species (97.4%), and predicting California home values with "
+                   "linear regression.",
+        "business_problem": "Many business processes depend on reading or estimating values that people "
+                            "normally handle by hand: reading handwritten numbers on checks and forms, or "
+                            "estimating what a property is worth before a loan or an investment. These models "
+                            "explore how machine learning automates both kinds of task: classification "
+                            "(which category does this belong to?) and regression (what number should this be?).",
+        "description": "Each model follows the same machine learning workflow: load a dataset, explore it, split "
+                       "it into training data (75%) and unseen test data (25%), train the model, predict on "
+                       "the test data, and measure how often it's right.\n\n"
+                       "Handwritten digits: a k-nearest neighbors (KNN) classifier learns from 1,797 images of "
+                       "handwritten digits (8×8 pixels each) and identifies the digit in each new image. It got "
+                       "440 of 450 test images right (97.78%).\n\n"
+                       "Iris species: the same KNN approach classifies 150 iris flowers into three species from "
+                       "four measurements (sepal and petal length and width). It got 37 of 38 test flowers "
+                       "right (97.37%).\n\n"
+                       "California housing: a linear regression model predicts the median home value of "
+                       "20,640 California districts from eight features such as median income, house age, "
+                       "rooms and location, then compares its predictions with the real values.",
+        "tools_used": "Python, scikit-learn, pandas, NumPy, Matplotlib, seaborn, VS Code",
+        "key_features": "Classification with k-nearest neighbors on two datasets (digits and iris)\n"
+                        "Regression with linear regression on 20,640 California housing districts\n"
+                        "Proper evaluation on unseen test data, never on the data the model learned from\n"
+                        "Confusion matrices that show exactly which categories the model mixes up\n"
+                        "Lists every wrong prediction, so mistakes can be inspected rather than hidden\n"
+                        "Charts: sample digit images, heatmaps and an expected-vs-predicted scatter plot",
+        "role": "[TODO: what you did, e.g. \"I wrote these models myself in VS Code as part of our machine "
+                "learning unit, following the train-test-evaluate workflow.\"]",
+        "challenges": "[TODO: e.g. understanding how to read a confusion matrix, or why a model has to be "
+                      "tested on data it has never seen.]",
+        "solution": "",
+        "lessons_learned": "[TODO: in your own words.]",
         "business_impact": "",
-        "image": "",
-        "github_url": "",
+        "image": "img/projects/ml/digits-samples.png",
+        "github_url": "https://github.com/BotTheBots/machine-learning",
         "demo_url": "",
         "video_embed_url": "",
         "live_embed_url": "",
-        "gallery": [],
+        "gallery": [
+            ("img/projects/ml/digits-confusion.png",
+             "Digits confusion matrix: 440 of 450 correct. Half of the 10 mistakes were 8s read as a 1, 2, 3 or 9"),
+            ("img/projects/ml/iris-confusion.png",
+             "Iris confusion matrix: 37 of 38 correct; one virginica was mistaken for a versicolor"),
+        ],
     },
     {
         "slug": "rally-pickleball-league",
@@ -484,6 +512,7 @@ SKILLS = [
     ("Python", "programming", ["langchain-agent", "machine-learning-model", "rally-pickleball-league"], ""),
     ("scikit-learn", "programming", ["machine-learning-model"], ""),
     ("pandas", "programming", ["machine-learning-model"], ""),
+    ("Data visualization (Matplotlib, seaborn)", "programming", ["machine-learning-model"], ""),
     ("SQL", "programming", [], ""),
     ("Docker", "programming", ["n8n-handyman-scheduler"], ""),
     ("Git & GitHub", "programming", ["rally-pickleball-league"], ""),
