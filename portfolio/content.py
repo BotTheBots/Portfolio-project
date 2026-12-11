@@ -393,11 +393,21 @@ PROJECTS = [
                         "Confusion matrices that show exactly which categories the model mixes up\n"
                         "Lists every wrong prediction, so mistakes can be inspected rather than hidden\n"
                         "Charts: sample digit images, heatmaps and an expected-vs-predicted scatter plot",
-        "role": "[TODO: what you did, e.g. \"I wrote these models myself in VS Code as part of our machine "
-                "learning unit, following the train-test-evaluate workflow.\"]",
+        "role": "I wrote the code for all three models in Python in VS Code, following my professor's "
+                "lessons. That included loading each dataset, splitting it into training and test data, "
+                "training the models, measuring their accuracy and creating the charts that show the results.",
         "challenges": "",
         "solution": "",
-        "lessons_learned": "[TODO: in your own words.]",
+        "lessons_learned": "I learned the basic idea behind machine learning: instead of programming the rules "
+                           "myself, I give the computer many examples with the right answers, and it learns "
+                           "the patterns on its own. I learned the difference between classification, which "
+                           "sorts things into categories such as which digit is in a picture, and regression, "
+                           "which predicts a number such as a home's value. I also learned why a model must be "
+                           "tested on data it has never seen, the same way an exam uses questions you didn't "
+                           "practice on, and how to read a confusion matrix to see exactly where a model makes "
+                           "mistakes. Seeing a simple model reach almost 98% accuracy showed me how practical "
+                           "these tools are for business tasks like reading handwritten forms or estimating "
+                           "property values.",
         "business_impact": "",
         "image": "img/projects/ml/digits-samples.png",
         "github_url": "https://github.com/BotTheBots/machine-learning",
