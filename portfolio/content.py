@@ -195,15 +195,18 @@ PROJECTS = [
                        "time options.\n\n"
                        "A final check decides whether the email goes to the customer through Gmail, or to the "
                        "owner for review.",
-        "tools_used": "n8n, Docker, OpenAI GPT-4o-mini, Google Sheets, Google Calendar, Gmail, JavaScript, Prompt engineering",
+        "tools_used": "n8n, Docker, OpenAI GPT-4o-mini, Google Sheets, Google Calendar, Gmail, JavaScript, Claude, Prompt engineering",
         "key_features": "Four specialized AI agents (intake, pricing, scheduling, communications) working in sequence\n"
                         "Prices come only from the company's own price sheets, never from the AI\n"
                         "A code step verifies every price and calculates the total, so the AI never does the arithmetic\n"
                         "Every proposed time slot is checked against the real Google Calendar first\n"
                         "Business rules built in: 15-service catalog, ZIP-based travel fees, urgency fees, business hours\n"
-                        "Human in the loop: unclear requests or failed checks email the owner instead of the customer\n"
+                        "Human in the loop: every point of failure falls back to the owner, so the workflow never just breaks\n"
                         "Runs on its own around the clock in a self-hosted Docker container",
-        "role": "[TODO: what you did, e.g. who built which part, and whether you used AI tools to help.]",
+        "role": "I built this entire project on my own. I designed the workflow in n8n, ran it in Docker, "
+                "and connected the APIs for OpenAI, Google Sheets, Google Calendar and Gmail. I used Claude "
+                "for help and support with the JSON configuration, such as each agent's instructions and "
+                "output formats, while I built the flow itself and made all the pieces work together.",
         "challenges": "Keeping AI agents accurate when real money and real appointments are involved. Left "
                       "alone, the AI could invent prices, get the arithmetic wrong, propose times outside "
                       "business hours or that were already booked, or claim an appointment was confirmed when "
@@ -212,10 +215,24 @@ PROJECTS = [
                     "every step hands clean, predictable data to the next. Prices can only come from the "
                     "Google Sheets lookups, a code step does the math, every time slot is checked against the "
                     "calendar, and the instructions spell out details the AI kept getting wrong, such as using "
-                    "24-hour time (1:00 PM is 13:00) and never starting a one-hour job at 5 PM. Anything that "
-                    "fails a check goes to the owner rather than the customer. [TODO: confirm this matches "
-                    "what you ran into.]",
-        "lessons_learned": "[TODO: in your own words.]",
+                    "24-hour time (1:00 PM is 13:00) and never starting a one-hour job at 5 PM.\n\n"
+                    "Just as important, I kept a human in the loop. Every point where something could go wrong "
+                    "has a fallback that goes back to the owner: if the Intake Agent can't identify the "
+                    "service, the owner gets a clarification email; if a price lookup fails, a service is "
+                    "inactive or three open time slots can't be verified, the request is flagged for review; "
+                    "and if the final email doesn't pass its check, it goes to the owner instead of the "
+                    "customer. After each fallback the workflow moves on to the next request, so one problem "
+                    "never stops the whole system, and no customer ever receives a wrong quote or an "
+                    "unchecked appointment time.",
+        "lessons_learned": "I learned how to connect real business tools through APIs, and how to build an "
+                           "automation visually in n8n instead of writing everything in pure code. That made "
+                           "the logic much easier to see, test and change, and it was fun to build. I also "
+                           "learned how to break a complex job into smaller steps, giving each AI agent one "
+                           "clear task so its results are easier to check. Most importantly, I learned that "
+                           "automation still needs safeguards when real money and customers are involved: "
+                           "prices come only from the company's own data, the math is done by code instead of "
+                           "the AI, and anything unusual goes to a person for review instead of straight to "
+                           "the customer.",
         "business_impact": "",
         "image": "img/projects/n8n/workflow.png",
         "github_url": "",
