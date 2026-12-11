@@ -14,6 +14,7 @@
     <h1 class="mb-3">{{ project.title }}</h1>
     <p class="summary mb-4 {% if project.summary|todo %}todo text-dark{% endif %}">{{ project.summary }}</p>
     <div class="d-flex flex-wrap gap-2">
+      {% if project.interactive_demo %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> Run the model live</a>{% endif %}
       {% if project.live_embed_url %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-circle"></i> {{ project.live_embed_button|default:"Try it live" }}</a>{% endif %}
       {% if project.video_embed_url or project.video_file %}<a class="btn btn-accent" href="#live-demo"><i class="bi bi-play-btn"></i> Watch the trailer</a>{% endif %}
       {% if project.demo_url %}<a class="btn btn-light" href="{{ project.demo_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open demo</a>{% endif %}
@@ -26,7 +27,7 @@
 
 {# Live demo / video, front and centre when available #}
 
-{% if project.live_embed_url or project.video_embed_url or project.video_file %}
+{% if project.live_embed_url or project.video_embed_url or project.video_file or project.interactive_demo %}
 <section class="pt-5" id="live-demo">
   <div class="container">
     <div class="row justify-content-center">
@@ -37,6 +38,7 @@
           <iframe class="ratio-chat" src="{{ project.live_embed_url }}" title="Live demo of {{ project.title }}"></iframe>
         </div>
         {% endif %}
+        {% if project.interactive_demo == "digits" %}{% include "portfolio/_digits_demo.html" %}{% endif %}
         {% if project.video_file %}
         <div class="video-wrap {% if project.live_embed_url %}mt-4{% endif %}">
           <div class="embed-frame video-frame">
@@ -235,5 +237,5 @@
 {% endblock %}
 
 {% block scripts %}
-{% if project.video_file %}<script src="{% static 'js/project.js' %}?v={{ asset_version }}"></script>{% endif %}
+{% if project.video_file or project.interactive_demo %}<script src="{% static 'js/project.js' %}?v={{ asset_version }}"></script>{% endif %}
 {% endblock %}

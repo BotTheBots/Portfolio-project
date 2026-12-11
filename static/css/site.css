@@ -265,6 +265,17 @@ h1, h2, h3, h4, h5 { font-weight: 700; letter-spacing: -0.02em; color: var(--ink
 .journey-item:not(.is-active) .journey-detail { display: none; }
 @media (scripting: none) { .journey-detail { display: block !important; } }
 
+/* ---------- Live digit demo (ML project) ---------- */
+.digits-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: .75rem; min-height: 150px; }
+.digit-tile { border: 1px solid var(--line); border-radius: 12px; padding: .6rem; text-align: center; background: #fff; }
+.digit-tile canvas { width: 96px; height: 96px; image-rendering: pixelated; border: 1px solid var(--line); border-radius: 6px; }
+.digit-tile.is-wrong { border-color: var(--accent); background: var(--accent-soft); }
+.digit-label { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .15rem .5rem; margin-top: .45rem; font-size: .85rem; }
+.digit-label .actual { color: var(--ink-soft); }
+.digit-label .bi-check-circle-fill { color: #15803d; }
+.digit-label .bi-x-circle-fill { color: var(--accent); }
+.digits-summary { color: #334155; min-height: 1.5em; }
+
 /* ---------- Contact ---------- */
 .contact-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 2rem; background: #fff; }
 .contact-line { display: flex; gap: .8rem; align-items: center; padding: .6rem 0; }

@@ -50,6 +50,8 @@ class Project(models.Model):
                                       help_text="Embed URL, e.g. https://www.youtube-nocookie.com/embed/VIDEO_ID")
     live_embed_url = models.URLField(blank=True,
                                      help_text="An iframe-able live demo, e.g. the Chatbase chatbot URL")
+    interactive_demo = models.CharField(max_length=20, blank=True, choices=[("digits", "Digit recognition")],
+                                        help_text="A demo that runs on this server (machine learning project)")
     live_embed_label = models.CharField(max_length=120, blank=True,
                                         help_text='Text above the embed, e.g. "Live demo: ask it anything"')
     live_embed_button = models.CharField(max_length=40, blank=True,

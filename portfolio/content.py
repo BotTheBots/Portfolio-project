@@ -387,7 +387,8 @@ PROJECTS = [
                        "20,640 California districts from eight features such as median income, house age, "
                        "rooms and location, then compares its predictions with the real values.",
         "tools_used": "Python, scikit-learn, pandas, NumPy, Matplotlib, seaborn, VS Code",
-        "key_features": "Classification with k-nearest neighbors on two datasets (digits and iris)\n"
+        "key_features": "The digit model runs live on this website: test it on new digits above\n"
+                        "Classification with k-nearest neighbors on two datasets (digits and iris)\n"
                         "Regression with linear regression on 20,640 California housing districts\n"
                         "Proper evaluation on unseen test data, never on the data the model learned from\n"
                         "Confusion matrices that show exactly which categories the model mixes up\n"
@@ -411,6 +412,7 @@ PROJECTS = [
         "business_impact": "",
         "image": "img/projects/ml/digits-samples.png",
         "github_url": "https://github.com/BotTheBots/machine-learning",
+        "interactive_demo": "digits",
         "demo_url": "",
         "video_embed_url": "",
         "live_embed_url": "",

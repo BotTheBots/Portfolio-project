@@ -1,6 +1,8 @@
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_GET
 
 from . import content
 from .forms import ContactForm
@@ -97,3 +99,11 @@ def contact(request):
 def inbox(request):
     """Logged-in admin only: messages sent through the contact form."""
     return render(request, "portfolio/inbox.html", {"messages_list": ContactMessage.objects.all()})
+
+
+@require_GET
+def digits_demo(request):
+    """JSON for the live digit-recognition demo on the machine learning project page."""
+    from .ml_demo import sample_digits
+    mistakes = request.GET.get("mistakes") == "1"
+    return JsonResponse(sample_digits(count=1 if mistakes else 12, mistakes_only=mistakes))

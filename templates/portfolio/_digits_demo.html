@@ -1,0 +1,13 @@
+<div class="embed-frame digits-demo" id="digits-demo" data-url="{% url 'digits_demo' %}">
+  <div class="bar"><span class="live"></span> Live demo: my digit-recognition model running on this website</div>
+  <div class="p-3 p-md-4">
+    <p class="mb-3 text-soft">The model has <strong>never seen</strong> these handwritten digits during training. Each time you click, it reads a new random set and checks its own answers.</p>
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button type="button" class="btn btn-accent" data-action="run"><i class="bi bi-shuffle"></i> Test 12 new digits</button>
+      <button type="button" class="btn btn-outline-ink" data-action="mistake"><i class="bi bi-bug"></i> Show me a mistake</button>
+    </div>
+    <div class="digits-grid" aria-live="polite"></div>
+    <p class="digits-summary mb-0 mt-3"></p>
+    <noscript><p class="text-soft mb-0">Turn on JavaScript to run the live demo.</p></noscript>
+  </div>
+</div>

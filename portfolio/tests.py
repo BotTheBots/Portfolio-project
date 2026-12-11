@@ -71,3 +71,14 @@ class PortfolioPagesTests(TestCase):
         self.assertContains(response, 'id="places-data"')
         self.assertContains(response, "Abu Dhabi")
         self.assertContains(response, "globe.js")
+
+
+    def test_digits_demo_returns_live_predictions(self):
+        data = self.client.get(reverse("digits_demo")).json()
+        self.assertEqual(len(data["digits"]), 12)
+        self.assertEqual(len(data["digits"][0]["pixels"]), 64)
+        self.assertEqual(data["test_size"], 450)
+        self.assertEqual(data["correct_total"], 440)   # same result as ml1.py
+        mistake = self.client.get(reverse("digits_demo"), {"mistakes": "1"}).json()["digits"][0]
+        self.assertFalse(mistake["correct"])
+        self.assertContains(self.client.get("/projects/machine-learning-model/"), 'id="digits-demo"')
