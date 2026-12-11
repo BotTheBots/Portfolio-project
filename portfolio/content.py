@@ -246,8 +246,11 @@ PROJECTS = [
                         "A 30-second trailer with dialogue, sound effects and music\n"
                         "One consistent tech-noir look across every poster and scene\n"
                         "Built like a real trailer: hook, world, conflict, big moment, then the title",
-        "role": "[TODO: what you personally did, e.g. which posters or scenes you generated, the script, "
-                "editing in CapCut. In the movie I played the AI professor.]",
+        "role": "My role was to create the movie posters for the group, which ended up being the main "
+                "reference pictures we used for the trailer. I gathered multiple pictures of my "
+                "teammates' faces: I took pictures in class and collected others from their LinkedIn "
+                "profiles or from them directly. This made sure the AI had lots of reference pictures "
+                "to build our faces and get them right.",
         "challenges": "Keeping our faces and characters consistent. The AI often changed how we looked "
                       "from one image to the next, added hallucinations we never asked for, and the "
                       "video tools we had could only generate about 5 seconds at a time.",
@@ -256,8 +259,13 @@ PROJECTS = [
                     "earlier character images in every prompt and told it explicitly to keep each face "
                     "consistent with the reference design. We regenerated anything with hallucinations "
                     "instead of accepting the first result. The two examples below show this step by step.",
-        "lessons_learned": "[TODO: in your own words, e.g. what you learned about writing specific "
-                           "prompts, curating AI output, and the limits of today's video AI.]",
+        "lessons_learned": "Prompts have to be specific about exactly what you want the visual to look "
+                           "like. The more specific the prompt, the better the adjustments the AI model "
+                           "could make as we requested changes to the posters or the video. Another "
+                           "important lesson was that the creativity ultimately still lies with the human "
+                           "prompting it. The AI generates output based on what I tell it, but it can't read "
+                           "your mind, so you have to give it a lot of reference images and specific "
+                           "details to focus on.",
         "business_impact": "",
         "image": "img/projects/movie/poster-wall.jpg",
         "github_url": "",
