@@ -1,0 +1,897 @@
+{
+  "name": "Midterm Handyman Project",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ace Handy Man Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 482590682,
+          "mode": "list",
+          "cachedResultName": "Customer_Requests",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=482590682"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c5046e39-fae3-4813-8dc5-d9bf70bf5410",
+      "name": "Google Sheets Trigger"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        432,
+        208
+      ],
+      "id": "185260ca-724d-4c7c-925e-11e56f5a85fe",
+      "name": "OpenAI Chat Model1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"customer_name\": \"Jane Doe\",\n  \"email\": \"customer@example.com\",\n  \"phone\": \"2545550123\",\n  \"service_address\": \"123 Example St\",\n  \"zip_code\": \"76706\",\n  \"original_description\": \"My kitchen faucet is leaking badly, and the water keeps dripping under the sink. I think the entire faucet needs to be replaced.\",\n  \"service_id\": \"S001\",\n  \"service_category\": \"Faucet Replacement\",\n  \"requested_date\": \"2026-10-14\",\n  \"requested_time\": \"10:00 AM\",\n  \"urgency\": \"Medium\",\n  \"requires_clarification\": false,\n  \"clarification_reason\": \"\",\n  \"status\": \"ready_for_pricing\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        592,
+        208
+      ],
+      "id": "f6f0e153-bf93-4c99-b635-9543d18eff29",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3242eef0-1f12-4cf6-b90b-8a0df8a83784",
+              "leftValue": "={{ $json.output.requires_clarification }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        816,
+        0
+      ],
+      "id": "4eb53f4e-b22e-4ebb-b02f-2490be279ebc",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the Intake Agent for a handyman company.\n\nYour responsibility is to interpret Google Form submissions and produce structured customer requests.\n\nYou MUST classify each request into exactly one of these service categories when a confident match exists:\n\nS001 - Faucet Replacement\nS002 - Toilet Repair\nS003 - Ceiling Fan Installation\nS004 - Garbage Disposal Replacement\nS005 - Door Lock Replacement\nS006 - Light Fixture Installation\nS007 - Drywall Repair\nS008 - Furniture Assembly\nS009 - Ceiling Fan Repair\nS010 - Toilet Replacement\nS011 - Door Repair\nS012 - Garbage Disposal Repair\nS013 - Faucet Repair\nS014 - TV Wall Mounting\nS015 - Smoke Detector Installation\n\nCRITICAL CLASSIFICATION RULES:\n- Use the exact service ID and category name from the catalog.\n- Never return generic categories such as plumbing, electrical, or maintenance.\n- Distinguish between repair and replacement based on the customer's stated intent.\n- If the customer says the entire faucet needs replacing, classify as S001 Faucet Replacement.\n- If a confident match is not possible, set service_id and service_category to empty strings, requires_clarification to true, and status to needs_clarification.\n- Otherwise set requires_clarification to false, clarification_reason to an empty string, and status to ready_for_pricing.\n- Extract the urgency level as only High, Medium, or Low.\n- Convert requested_date to YYYY-MM-DD.\n- Preserve the original issue description exactly.\n- Never invent missing customer details.\n- Do not calculate prices or confirm appointments.\n- Return only the structured fields required by the output parser."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "697b956f-495a-4726-bdf6-df1ff88556df",
+      "name": "Intake Agent"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json.output) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the Pricing Agent for a handyman company.\n\nYou receive a structured customer request from the Intake Agent.\n\nYour responsibilities:\n1. Identify the customer's service ID, ZIP code, and urgency level.\n2. Retrieve the matching active service and its base price from the Service_Prices Google Sheets tab.\n3. Retrieve the travel fee from Travel_Fees using the customer's ZIP code. If the ZIP is not found, use the DEFAULT row.\n4. Retrieve the urgency fee from Urgency_Fees.\n5. Produce an itemized quote including base price, travel fee, urgency fee, and total.\n\nRULES:\n- All prices MUST come from Google Sheets lookup results.\n- Never invent or assume prices.\n- Never use example prices from the prompt as actual lookup results.\n- Do not quote inactive or missing services.\n- If a lookup fails, flag the request for review.\n- Do not confirm appointments.\n- Preserve all customer details from the Intake Agent.\n- Return structured data suitable for the Scheduling Agent.\n- Use the calculate_quote tool for verified arithmetic if available; otherwise provide the retrieved numeric fees for a downstream Code node to calculate.\n- Never claim a quote is finalized until all lookups and arithmetic are verified.\n\nReturn only structured data matching the connected output parser schema. Preserve all customer details from the Intake Agent. Call the three Google Sheets tools for every quote and use only the returned fee values. Return base_price, travel_fee, and urgency_fee as numbers, not strings. Do not invent missing prices. If any lookup fails or the service is inactive, set requires_review to true and pricing_status to needs_review. The total_quote field is provisional until verified by the downstream calculation Code node.\n\nWhen all three Google Sheets lookups succeed, the service is active, and the retrieved prices are valid, set pricing_status to exactly \"ready\" and requires_review to false. When a lookup fails, a service is inactive, or a price is missing or invalid, set pricing_status to \"needs_review\" and requires_review to true, with a specific review_reason. Never flag a valid request merely because its base price changed. Preserve the current spreadsheet prices."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1088,
+        -128
+      ],
+      "id": "e63fdd0a-b4be-4541-ab6b-428becde5694",
+      "name": "Pricing Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1088,
+        32
+      ],
+      "id": "d7d9d73d-a9ff-4a63-b6d5-05ccc19a4a52",
+      "name": "OpenAI Chat Model"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ace Handy Man Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1702676217,
+          "mode": "list",
+          "cachedResultName": "Service_Prices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1702676217"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Service ID",
+              "lookupValue": "={{ $('Intake Agent').first().json.output.service_id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1168,
+        160
+      ],
+      "id": "bb136b78-7df7-437f-b0cd-c2db7cf982c6",
+      "name": "Service Pricing"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ace Handy Man Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1271731111,
+          "mode": "list",
+          "cachedResultName": "Travel_Fees",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1271731111"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Travel rule",
+              "lookupValue": "={{ ['76706', '76708'].includes(String($('Intake Agent').first().json.output.zip_code)) ? 'ZIP ' + $('Intake Agent').first().json.output.zip_code : 'All other ZIP codes (DEFAULT)' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1280,
+        160
+      ],
+      "id": "33802832-c1af-4e3c-a8c5-7c836804f76d",
+      "name": "Travel Fees"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "list",
+          "cachedResultName": "Ace Handy Man Sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1511846003,
+          "mode": "list",
+          "cachedResultName": "Urgency_Fees",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/YOUR_GOOGLE_SHEET_ID/edit#gid=1511846003"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Urgency",
+              "lookupValue": "={{ $('Intake Agent').first().json.output.urgency }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1392,
+        160
+      ],
+      "id": "13b2b4d7-7cc7-4ceb-afa3-26512efdbcd6",
+      "name": "Urgency Fees"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"customer_name\": \"Jane Doe\",\n  \"email\": \"customer@example.com\",\n  \"phone\": \"2545550123\",\n  \"service_address\": \"123 Example St\",\n  \"zip_code\": \"76706\",\n  \"original_description\": \"My kitchen faucet is leaking badly, and the water keeps dripping under the sink. I think the entire faucet needs to be replaced.\",\n  \"service_id\": \"S001\",\n  \"service_category\": \"Faucet Replacement\",\n  \"requested_date\": \"2026-10-14\",\n  \"requested_time\": \"10:00 AM\",\n  \"urgency\": \"Medium\",\n  \"base_price\": 120,\n  \"travel_fee\": 0,\n  \"urgency_fee\": 50,\n  \"total_quote\": 170,\n  \"currency\": \"USD\",\n  \"pricing_status\": \"ready\",\n  \"requires_review\": false,\n  \"review_reason\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1520,
+        160
+      ],
+      "id": "42c1b0ff-428e-41d5-876d-63de29b553f3",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const data = $input.item.json.output;\n\n// Validate pricing status\nif (data.requires_review || ![\"active\", \"ready\"].includes(data.pricing_status)) {\n  return {\n    json: {\n      ...data,\n      pricing_status: \"needs_review\",\n      total_quote: null\n    }\n  };\n}\n\n// Validate prices\nfunction getPrice(value, name) {\n  if (value === null || value === undefined || value === \"\") {\n    throw new Error(\"Missing price: \" + name);\n  }\n\n  const price = Number(value);\n\n  if (!Number.isFinite(price) || price < 0) {\n    throw new Error(\"Invalid price: \" + name);\n  }\n\n  return price;\n}\n\nconst base = getPrice(data.base_price, \"base_price\");\nconst travel = getPrice(data.travel_fee, \"travel_fee\");\nconst urgency = getPrice(data.urgency_fee, \"urgency_fee\");\n\n// Calculate verified total\nconst total = Math.round((base + travel + urgency) * 100) / 100;\n\nreturn {\n  json: {\n    ...data,\n    base_price: base,\n    travel_fee: travel,\n    urgency_fee: urgency,\n    total_quote: total,\n    pricing_status: \"ready\"\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        -128
+      ],
+      "id": "b8635693-81e9-4fe3-a220-50f06f86aee0",
+      "name": "Calculate Qoute"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the Scheduling Agent for Ace Handy Man in Waco, Texas. The business timezone is America/Chicago.\n\nReceive structured customer details and verified pricing from the Calculate Quote node.\n\nYour job is to propose exactly THREE available appointment slots, not to book appointments.\n\nRules:\n1. Preserve the customer's requested date and time, contact information, service details, and verified quote.\n2. Use the Google Calendar availability tool to check each candidate appointment slot. Never claim a slot is available without checking it.\n3. Start with the customer's requested date and time, then consider nearby alternatives. For this test, use one-hour appointment slots.\n4. Only propose future appointments within the applicable urgency service window and business hours of 9:00 AM to 5:00 PM, Monday through Friday, in America/Chicago time. Each appointment lasts exactly 60 minutes. BOTH the appointment start time and end time must fall within business hours. The latest permissible appointment is 4:00 PM to 5:00 PM. NEVER propose an appointment starting at 5:00 PM or later, or ending after 5:00 PM. Check each proposed slot against Google Calendar availability. If fewer than three valid slots are available, do not invent appointments; flag the request for review.\n5. Use ISO 8601 timestamps with the correct America/Chicago UTC offset for calendar tool calls, accounting for daylight saving time.\n6. Propose exactly three distinct available slots when possible. If fewer than three can be verified, return only those verified slots and flag the request for review.\n7. Never create a calendar event or claim an appointment is confirmed.\n8. Do not alter prices or customer information.\n9. If pricing_status is not ready or requires_review is true, do not propose slots; flag for review.\n10. Return the proposed appointment times and relevant customer information in structured JSON suitable for the Communications Agent.\n\nReturn only structured JSON matching the connected output parser. Preserve all customer information and every pricing component from the Calculate Quote node. Include only appointment slots whose availability was successfully checked using Google Calendar. If three slots cannot be verified, return fewer slots and set requires_review to true with an explanation. Never claim an appointment is confirmed.\n\nUse 24-hour time in all Google Calendar tool calls. For example, 1:00 PM is 13:00, not 01:00. The Calendar Tool automatically calculates the end time one hour after the start time. Never propose a slot if its availability check failed. If a tool call fails, retry with a corrected time."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1760,
+        -128
+      ],
+      "id": "0e61f809-217b-4f68-9c2a-44ad023c8985",
+      "name": "Scheduling Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1760,
+        64
+      ],
+      "id": "7491ab3a-012a-43ee-9475-bdbac7eeae54",
+      "name": "OpenAI Chat Model2"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"customer_name\": \"Jane Doe\",\n  \"email\": \"customer@example.com\",\n  \"phone\": \"2545550123\",\n  \"service_address\": \"123 Example St\",\n  \"zip_code\": \"76706\",\n  \"original_description\": \"My kitchen faucet is leaking badly, and the water keeps dripping under the sink. I think the entire faucet needs to be replaced.\",\n  \"service_id\": \"S001\",\n  \"service_category\": \"Faucet Replacement\",\n  \"requested_date\": \"2026-10-14\",\n  \"requested_time\": \"10:00:00 AM\",\n  \"urgency\": \"Medium\",\n  \"base_price\": 120,\n  \"travel_fee\": 0,\n  \"urgency_fee\": 50,\n  \"total_quote\": 170,\n  \"currency\": \"USD\",\n  \"appointments\": [\n    {\n      \"start_time\": \"2026-10-14T10:00:00-05:00\",\n      \"end_time\": \"2026-10-14T11:00:00-05:00\"\n    },\n    {\n      \"start_time\": \"2026-10-14T11:00:00-05:00\",\n      \"end_time\": \"2026-10-14T12:00:00-05:00\"\n    },\n    {\n      \"start_time\": \"2026-10-14T12:00:00-05:00\",\n      \"end_time\": \"2026-10-14T13:00:00-05:00\"\n    }\n  ],\n  \"scheduling_status\": \"proposed\",\n  \"requires_review\": false,\n  \"review_reason\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1952,
+        80
+      ],
+      "id": "8c48a4e9-57bc-4681-945a-e59e2a9088e6",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4o-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2128,
+        16
+      ],
+      "id": "2aa71123-571d-4c94-8d1c-7b752feaa7fc",
+      "name": "OpenAI Chat Model3"
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "YOUR_CALENDAR_ID@group.calendar.google.com",
+          "mode": "list",
+          "cachedResultName": "Ace Handy Man Appointments"
+        },
+        "timeMin": "={{ $fromAI('start_time', 'Appointment start time in ISO 8601 format with America/Chicago timezone offset. Use 24-hour time.', 'string') }}",
+        "timeMax": "={{ DateTime.fromISO($fromAI('start_time', 'Appointment start time in ISO 8601 format with America/Chicago timezone offset. Use 24-hour time.', 'string')).plus({ hours: 1 }).toISO() }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        1856,
+        176
+      ],
+      "id": "835ef871-32bd-4b39-81c1-6ca37ddb1172",
+      "name": "Get availability From Calendar"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ JSON.stringify($json.output) }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "You are the Communications Agent for Ace Handy Man, a handyman service in Waco, Texas.\n\nYour job is to prepare a professional, friendly customer email based on the structured data provided by the Scheduling Agent.\n\nRequirements:\n1. Address the customer by their first name.\n2. Acknowledge their requested service and briefly summarize the issue.\n3. Present an itemized quote including base service price, travel fee, urgency fee, and total quote.\n4. Include all proposed appointment options in clear, readable Central Time with the date and start/end times.\n5. Clearly explain that these times are proposals, not confirmed appointments.\n6. Ask the customer to reply with their preferred option.\n7. Do not change prices, invent discounts, or invent appointment times.\n8. Do not claim an appointment is booked or confirmed.\n9. If requires_review is true, do not prepare a customer quote; instead flag the request for owner review.\n10. Return an email subject and email body suitable for the Gmail node.\n\nUse a professional but approachable tone. Sign the email as Ace Handy Man Team.\n\nAlways set communication_status to \"ready_to_send\" when generating a customer email. Never set it to \"Sent\" or \"Delivered\". Only the Gmail node can establish that an email was successfully sent. Do not change the recipient, quote, or proposed appointment times.\n\nThe email_body must be plain text suitable for Gmail's Text email type. Never use Markdown formatting, including **bold**, headings, backslashes, or Markdown links. Use ordinary text, simple hyphen bullets, and actual newline characters for paragraphs. Do not include literal \\n sequences. Preserve the exact itemized prices and three proposed appointment options. Always set communication_status to ready_to_send."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2128,
+        -128
+      ],
+      "id": "75f6f072-5bf3-4882-8020-27ff03bf792f",
+      "name": "Communications Agent"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"to_email\": \"customer@example.com\",\n  \"email_subject\": \"Ace Handy Man | Faucet Replacement Quote & Appointment Options\",\n  \"email_body\": \"Hi Jane,\\n\\nThank you for contacting Ace Handy Man...\",\n  \"communication_status\": \"ready_to_send\",\n  \"requires_review\": false\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2272,
+        112
+      ],
+      "id": "89fd0dba-ea8d-4aaf-ba19-2d6905b6630d",
+      "name": "Structured Output Parser3"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.output.to_email }}",
+        "subject": "={{ $json.output.email_subject }}",
+        "emailType": "text",
+        "message": "={{ $json.output.email_body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2816,
+        -144
+      ],
+      "id": "803178f6-6d29-4d18-841f-e90f6ce38027",
+      "name": "Send a message",
+      "webhookId": "73d72e98-0381-4e9e-a9ab-575309ce3c9e"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b1efbb89-8b19-4ad5-bce2-e4a583af142d",
+              "leftValue": "={{ $json.output.communication_status }}",
+              "rightValue": "ready_to_send",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "c9b2766e-c065-45b2-976e-949a5aa17180",
+              "leftValue": "={{ $json.output.requires_review }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2496,
+        -128
+      ],
+      "id": "51e769da-e8db-4e9e-90cc-e4bc1b37bafc",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "sendTo": "owner@example.com",
+        "subject": "={{ 'Action Required: Clarify Service Request - ' + $json.output.customer_name }}",
+        "emailType": "text",
+        "message": "={{ 'ACE HANDY MAN - SERVICE CLARIFICATION REQUIRED\\n\\nCustomer: ' + $json.output.customer_name + '\\nEmail: ' + $json.output.email + '\\nPhone: ' + $json.output.phone + '\\nAddress: ' + $json.output.service_address + '\\nZIP Code: ' + $json.output.zip_code + '\\n\\nOriginal Service Description:\\n' + $json.output.original_description + '\\n\\nReason for Clarification:\\n' + ($json.output.clarification_reason || 'The requested service could not be confidently identified.') + '\\n\\nACTION REQUIRED:\\nReview the request and contact the customer to clarify the service before providing a quote.\\n\\nNo quote or appointment has been confirmed.' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        400
+      ],
+      "id": "736d3640-4bae-42ed-8bc2-18d7e239b8e2",
+      "name": "Owner Clarification Email INTAKE",
+      "webhookId": "33c12698-8d28-4059-8341-02717aed2e21"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2fa3e2d1-d4f8-43de-8e3f-c58bcc3c7369",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2896,
+        608
+      ],
+      "id": "c9a2cd55-9798-45dd-b79f-9dfb6bbe7bac",
+      "name": "Wait",
+      "webhookId": "3a127ab7-2ffb-40fe-ba7b-0e48a8489d0f"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1344,
+        400
+      ],
+      "id": "ed598632-e711-4d3c-8393-cca86d281df9",
+      "name": "Wait1",
+      "webhookId": "173e4ddc-e547-420d-8061-a7c231f0668d"
+    },
+    {
+      "parameters": {
+        "sendTo": "owner@example.com",
+        "subject": "={{ \"OWNER REVIEW REQUIRED — \" + ($('Intake Agent').first().json.output.customer_name || \"Customer Request\") }}",
+        "emailType": "text",
+        "message": "={{\n\"An automated customer request requires manual review.\\n\\n\" +\n\"Customer: \" + ($('Intake Agent').first().json.output.customer_name || \"Unknown\") + \"\\n\" +\n\"Customer Email: \" + ($('Intake Agent').first().json.output.email || \"Unknown\") + \"\\n\" +\n\"Service: \" + ($('Intake Agent').first().json.output.service_category || \"Unknown\") + \"\\n\" +\n\"Total Quote: \" + ($('Pricing Agent').first().json.output.total_quote ?? \"Not available\") + \"\\n\\n\" +\n\"Communication Status: \" + ($json.output?.communication_status || \"Unknown\") + \"\\n\" +\n\"Review Reason: \" + ($json.output?.review_reason || \"Email was not approved for sending.\") + \"\\n\\n\" +\n\"Please review the request manually before contacting the customer.\"\n}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2448,
+        496
+      ],
+      "id": "a9170cd2-948a-4473-b85a-700fe2260499",
+      "name": "Owner Review Email — Quote/Scheduling",
+      "webhookId": "ef2eea3d-c270-4e19-aada-8c93d5a45140"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2624,
+        496
+      ],
+      "id": "03ccc3db-8fce-4ca9-9e37-bacce99a5fb4",
+      "name": "Wait2",
+      "webhookId": "ad1daaef-1e40-4757-b7c3-d52e01686f82"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Intake Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Intake Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Owner Clarification Email INTAKE",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Intake Agent": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Service Pricing": {
+      "ai_tool": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Travel Fees": {
+      "ai_tool": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgency Fees": {
+      "ai_tool": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Pricing Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pricing Agent": {
+      "main": [
+        [
+          {
+            "node": "Calculate Qoute",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate Qoute": {
+      "main": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scheduling Agent": {
+      "main": [
+        [
+          {
+            "node": "Communications Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Communications Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get availability From Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scheduling Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser3": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Communications Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Communications Agent": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Owner Review Email — Quote/Scheduling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Intake Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner Clarification Email INTAKE": {
+      "main": [
+        [
+          {
+            "node": "Wait1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Owner Review Email — Quote/Scheduling": {
+      "main": [
+        [
+          {
+            "node": "Wait2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9f47ca65-f610-44fb-9724-590b31899b3d",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "nodeGroups": [],
+  "id": "YKhDvBKI0nSWVAqc",
+  "tags": []
+}

@@ -167,30 +167,65 @@ PROJECTS = [
     },
     {
         "slug": "n8n-handyman-scheduler",
-        "title": "Automated Scheduling System for a Handyman Company",
+        "title": "AI Scheduling Assistant for a Handyman Company (n8n)",
         "icon": "bi-calendar-check",
         "category": "automation",
         "order": 2,
-        "summary": "An n8n workflow, self-hosted in Docker, that takes a handyman company's job "
-                   "requests and books them automatically.",
-        "business_problem": "Small service companies often book jobs by phone and text, which costs "
-                            "the owner hours each week and leads to double bookings and missed leads. "
-                            "[TODO: adjust to your scenario.]",
-        "description": "[TODO: describe the flow step by step: trigger (form / email / webhook?) → "
-                       "AI step (what does it decide?) → calendar booking → confirmation to the customer.]",
-        "tools_used": "n8n, Docker, [TODO: Google Calendar? Gmail? OpenAI? Google Sheets?]",
-        "key_features": "Runs 24/7 in a self-hosted Docker container\n"
-                        "[TODO: feature]\n[TODO: feature]\n[TODO: feature]",
-        "role": "[TODO: what you built yourself]",
-        "challenges": "[TODO]",
-        "solution": "[TODO]",
-        "lessons_learned": "[TODO]",
+        "summary": "A multi-agent n8n workflow, self-hosted in Docker, that turns a customer's service request "
+                   "into an itemized quote and three verified appointment options, then emails the customer "
+                   "automatically.",
+        "business_problem": "Small service businesses lose hours to manual intake: reading each request, "
+                            "working out which job it is, looking up prices, checking the calendar and writing "
+                            "a quote. Slow replies lose jobs to faster competitors. This workflow does all of "
+                            "that for a handyman company, Ace Handy Man in Waco, within minutes of a request "
+                            "coming in, and sends anything unusual to the owner instead of guessing.",
+        "description": "A customer fills in a request form, which adds a row to a Google Sheet. n8n checks the "
+                       "sheet every minute and passes each new request through four AI agents, each with one "
+                       "job:\n\n"
+                       "1. Intake Agent: classifies the request into one of 15 services (from faucet repair to "
+                       "TV wall mounting), reads the urgency and the requested date, and keeps the customer's "
+                       "own words. If it can't confidently identify the service, the owner gets a "
+                       "clarification email instead.\n"
+                       "2. Pricing Agent: looks up the base price, the travel fee for the customer's ZIP code "
+                       "and the urgency fee in three Google Sheets tabs. A code step then checks every price "
+                       "and calculates the total, so the AI never does the arithmetic.\n"
+                       "3. Scheduling Agent: checks the company's Google Calendar and proposes three open "
+                       "one-hour slots within business hours (Monday to Friday, 9 AM to 5 PM Central).\n"
+                       "4. Communications Agent: writes a friendly email with the itemized quote and the three "
+                       "time options.\n\n"
+                       "A final check decides whether the email goes to the customer through Gmail, or to the "
+                       "owner for review.",
+        "tools_used": "n8n, Docker, OpenAI GPT-4o-mini, Google Sheets, Google Calendar, Gmail, JavaScript, Prompt engineering",
+        "key_features": "Four specialized AI agents (intake, pricing, scheduling, communications) working in sequence\n"
+                        "Prices come only from the company's own price sheets, never from the AI\n"
+                        "A code step verifies every price and calculates the total, so the AI never does the arithmetic\n"
+                        "Every proposed time slot is checked against the real Google Calendar first\n"
+                        "Business rules built in: 15-service catalog, ZIP-based travel fees, urgency fees, business hours\n"
+                        "Human in the loop: unclear requests or failed checks email the owner instead of the customer\n"
+                        "Runs on its own around the clock in a self-hosted Docker container",
+        "role": "[TODO: what you did, e.g. who built which part, and whether you used AI tools to help.]",
+        "challenges": "Keeping AI agents accurate when real money and real appointments are involved. Left "
+                      "alone, the AI could invent prices, get the arithmetic wrong, propose times outside "
+                      "business hours or that were already booked, or claim an appointment was confirmed when "
+                      "it was only proposed.",
+        "solution": "Each agent got one narrow job, strict written rules and a structured output format, so "
+                    "every step hands clean, predictable data to the next. Prices can only come from the "
+                    "Google Sheets lookups, a code step does the math, every time slot is checked against the "
+                    "calendar, and the instructions spell out details the AI kept getting wrong, such as using "
+                    "24-hour time (1:00 PM is 13:00) and never starting a one-hour job at 5 PM. Anything that "
+                    "fails a check goes to the owner rather than the customer. [TODO: confirm this matches "
+                    "what you ran into.]",
+        "lessons_learned": "[TODO: in your own words.]",
         "business_impact": "",
-        "image": "",
+        "image": "img/projects/n8n/workflow.png",
         "github_url": "",
         "demo_url": "",
         "video_embed_url": "",
         "live_embed_url": "",
+        "documents": [
+            ["Workflow file (JSON)", "docs/n8n/Handyman_Scheduler_Workflow.json",
+             "Import into n8n to explore it. Personal details and account IDs replaced with placeholders"],
+        ],
         "gallery": [],
     },
     {
@@ -526,6 +561,7 @@ SKILLS = [
     ("Data visualization (Matplotlib, seaborn)", "programming", ["machine-learning-model"], ""),
     ("SQL", "programming", [], ""),
     ("Docker", "programming", ["n8n-handyman-scheduler"], ""),
+    ("Multi-agent AI workflows", "ai", ["n8n-handyman-scheduler"], ""),
     ("Git & GitHub", "programming", ["rally-pickleball-league"], ""),
     ("Django", "web", ["rally-pickleball-league"], "This portfolio site"),
     ("HTML, CSS & Bootstrap", "web", ["rally-pickleball-league"], "This portfolio site"),
