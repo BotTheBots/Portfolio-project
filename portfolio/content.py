@@ -388,8 +388,16 @@ PROJECTS = [
                     "its court and all four people are free for the whole match, so nobody is double "
                     "booked, and games that don't fit wait for the next slot, so everyone still plays. "
                     "A preview shows the result before anything is saved, and played weeks are never rebuilt.",
-        "lessons_learned": "[TODO: e.g. how to split a large Django project into apps, write tests, "
-                           "and secure a site before putting it on the public internet.]",
+        "lessons_learned": "Building Rally taught me how Django works from the bare-bones basics. I started "
+                           "by coding it manually in Python in VS Code, which showed me how models, views, "
+                           "URLs and templates fit together to turn a database into a working website. As "
+                           "the project grew, I used Claude Code as an AI coding partner to improve the "
+                           "features and design the HTML pages, which taught me how to direct an AI tool "
+                           "effectively and review the code it produces instead of accepting it blindly. "
+                           "Most importantly, I learned that a website is only as good as its security. I had "
+                           "to make sure each user can only reach the pages meant for them, so organizers can "
+                           "manage their competitions but players and spectators can't. I also learned to "
+                           "protect the site from bad actors with login attempt limits and secure settings.",
         "business_impact": "",
         "image": "img/projects/rally/rally-board.jpg",
         "github_url": "https://github.com/BotTheBots/pickleball-league",
